@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rootStepLocation"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Step Header -->
+            <TextView
+                style="@style/ReC.Typography.H1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pickup Location"
+                android:textColor="@color/rec_text_primary" />
+
+            <TextView
+                style="@style/ReC.Typography.BodyMedium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:layout_marginBottom="16dp"
+                android:text="Specify collection address and location instructions."
+                android:textColor="@color/rec_text_secondary" />
+
+            <!-- Auto-Detect Location Button -->
+            <com.recircle.app.ui.components.ReCButton
+                android:id="@+id/btnDetectLocation"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginBottom="12dp"
+                app:recIconStart="@drawable/ic_current_location"
+                app:recText="Detect Current Location"
+                app:recVariant="glass" />
+
+            <!-- OpenStreetMap Place Search Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:gravity="bottom"
+                android:orientation="horizontal">
+
+                <com.recircle.app.ui.components.ReCTextField
+                    android:id="@+id/inputSearchOsmLocation"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    app:recHint="Search city, street, or pincode (OSM)"
+                    app:recLabel="Search Location (OpenStreetMap)"
+                    app:recPrefixIcon="@drawable/ic_search" />
+
+                <com.recircle.app.ui.components.ReCButton
+                    android:id="@+id/btnSearchOsmLocation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    app:recText="Search"
+                    app:recVariant="filled" />
+            </LinearLayout>
+
+            <!-- Map Preview Card Container -->
+            <com.recircle.app.ui.components.ReCCard
+                android:layout_width="match_parent"
+                android:layout_height="240dp"
+                android:layout_marginBottom="8dp"
+                app:recCardCorner="18dp"
+                app:recVariant="glass">
+
+                <com.recircle.app.ui.components.ReCMapView
+                    android:id="@+id/mapPreviewStep"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:recCurrentLocation="true" />
+            </com.recircle.app.ui.components.ReCCard>
+
+            <!-- Coordinates & External Maps Navigation Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/txtStepCoordinates"
+                    style="@style/ReC.Typography.Caption"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Tap map to select • Lat/Lng pending"
+                    android:textColor="@color/rec_text_secondary" />
+
+                <com.recircle.app.ui.components.ReCButton
+                    android:id="@+id/btnOpenExternalMaps"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
+                    app:recIconStart="@drawable/ic_navigation"
+                    app:recText="Open in Maps"
+                    app:recVariant="outline" />
+            </LinearLayout>
+
+            <!-- Address Form Fields Container -->
+            <com.recircle.app.ui.components.ReCCard
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:recCardCorner="18dp"
+                app:recVariant="glass">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <com.recircle.app.ui.components.ReCTextField
+                        android:id="@+id/inputAddress"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:recHint="House / Flat No., Building, Street Name"
+                        app:recLabel="Street Address *"
+                        app:recPrefixIcon="@drawable/ic_location"
+                        app:recRequired="true" />
+
+                    <com.recircle.app.ui.components.ReCTextField
+                        android:id="@+id/inputArea"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        app:recHint="Area / Locality / Landmark"
+                        app:recLabel="Area / Locality" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal">
+
+                        <com.recircle.app.ui.components.ReCTextField
+                            android:id="@+id/inputCity"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="8dp"
+                            android:layout_weight="1"
+                            app:recHint="City / Town"
+                            app:recLabel="City *"
+                            app:recRequired="true" />
+
+                        <com.recircle.app.ui.components.ReCTextField
+                            android:id="@+id/inputState"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            app:recHint="State"
+                            app:recLabel="State" />
+                    </LinearLayout>
+
+                    <com.recircle.app.ui.components.ReCTextField
+                        android:id="@+id/inputPincode"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        app:recHint="6-digit Pincode"
+                        app:recInputType="number"
+                        app:recLabel="Postal Pincode"
+                        app:recMaxLength="6" />
+
+                    <com.recircle.app.ui.components.ReCTextField
+                        android:id="@+id/inputInstructions"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        app:recHint="Elevator available / Parking spot notes..."
+                        app:recLabel="Pickup Instructions" />
+
+                </LinearLayout>
+            </com.recircle.app.ui.components.ReCCard>
+
+        </LinearLayout>
+    </ScrollView>
+
+</FrameLayout>

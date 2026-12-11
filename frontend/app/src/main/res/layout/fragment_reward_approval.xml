@@ -1,0 +1,570 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/rec_bg_emerald_glow"
+    tools:context=".ui.factories.RewardApprovalFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Glass Toolbar -->
+        <com.recircle.app.ui.components.ReCToolbar
+            android:id="@+id/rewardToolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:recShowNavigation="true"
+            app:recSubtitle="Approve user rewards"
+            app:recTitle="Reward Approval" />
+
+        <com.recircle.app.ui.components.ReCPullRefreshLayout
+            android:id="@+id/pullRefreshReward"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <!-- Loading Skeleton Shimmer -->
+                <com.recircle.app.ui.components.ReCShimmer
+                    android:id="@+id/shimmerReward"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone" />
+
+                <!-- Empty State -->
+                <com.recircle.app.ui.components.ReCEmptyState
+                    android:id="@+id/emptyStateReward"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:paddingHorizontal="32dp"
+                    android:visibility="gone"
+                    app:recEmptyBody="This reward request is no longer available."
+                    app:recEmptyIcon="@drawable/ic_reward"
+                    app:recEmptyTitle="Reward Not Available"
+                    app:recShowButton="false" />
+
+                <!-- Scrollable Main Content -->
+                <androidx.core.widget.NestedScrollView
+                    android:id="@+id/scrollRewardContent"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="false">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="20dp"
+                        android:paddingTop="12dp"
+                        android:paddingBottom="180dp">
+
+                        <!-- 1. User Summary Card -->
+                        <com.recircle.app.ui.components.ReCCard
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:recCardCorner="24dp"
+                            app:recPadding="18dp"
+                            app:recVariant="glass">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <com.recircle.app.ui.components.ReCAvatar
+                                    android:id="@+id/avatarRecyclerUser"
+                                    android:layout_width="54dp"
+                                    android:layout_height="54dp" />
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="14dp"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <LinearLayout
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:gravity="center_vertical"
+                                        android:orientation="horizontal">
+
+                                        <TextView
+                                            android:id="@+id/txtFactoryNameHeader"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif-bold"
+                                            android:textColor="@color/rec_text_primary"
+                                            android:textSize="17sp"
+                                            tools:text="GreenTech Recycling Facility" />
+
+                                        <TextView
+                                            android:id="@+id/txtFactoryIdTag"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginStart="8dp"
+                                            android:background="@drawable/rec_glass_card_bg"
+                                            android:fontFamily="sans-serif-medium"
+                                            android:paddingHorizontal="6dp"
+                                            android:paddingVertical="2dp"
+                                            android:textColor="@color/rec_primary"
+                                            android:textSize="11sp"
+                                            tools:text="#FAC-101" />
+                                    </LinearLayout>
+
+                                    <TextView
+                                        android:id="@+id/txtFactoryEmailHeader"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="2dp"
+                                        android:fontFamily="sans-serif"
+                                        android:textColor="@color/rec_text_secondary"
+                                        android:textSize="12sp"
+                                        tools:text="factory@recircle.app" />
+
+                                    <TextView
+                                        android:id="@+id/txtFactoryPhoneHeader"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="sans-serif"
+                                        android:textColor="@color/rec_text_tertiary"
+                                        android:textSize="11sp"
+                                        tools:text="+91 98000 11223" />
+                                </LinearLayout>
+                            </LinearLayout>
+                        </com.recircle.app.ui.components.ReCCard>
+
+                        <!-- 2. Waste Summary Card -->
+                        <com.recircle.app.ui.components.ReCCard
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            app:recCardCorner="20dp"
+                            app:recPadding="16dp"
+                            app:recVariant="glass">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif-bold"
+                                    android:text="Waste &amp; Collection Details"
+                                    android:textColor="@color/rec_text_primary"
+                                    android:textSize="15sp" />
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="10dp"
+                                    android:orientation="horizontal">
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif"
+                                            android:text="Pickup ID"
+                                            android:textColor="@color/rec_text_tertiary"
+                                            android:textSize="11sp" />
+
+                                        <TextView
+                                            android:id="@+id/txtPickupId"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif-bold"
+                                            android:textColor="@color/rec_primary"
+                                            android:textSize="14sp"
+                                            tools:text="#PKP-1024" />
+                                    </LinearLayout>
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif"
+                                            android:text="Actual Weight"
+                                            android:textColor="@color/rec_text_tertiary"
+                                            android:textSize="11sp" />
+
+                                        <TextView
+                                            android:id="@+id/txtWasteWeight"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif-bold"
+                                            android:textColor="@color/rec_text_primary"
+                                            android:textSize="14sp"
+                                            tools:text="350 kg" />
+                                    </LinearLayout>
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif"
+                                            android:text="Completed Date"
+                                            android:textColor="@color/rec_text_tertiary"
+                                            android:textSize="11sp" />
+
+                                        <TextView
+                                            android:id="@+id/txtCompletionDate"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif-medium"
+                                            android:textColor="@color/rec_text_primary"
+                                            android:textSize="13sp"
+                                            tools:text="Today, 10:30 AM" />
+                                    </LinearLayout>
+                                </LinearLayout>
+                            </LinearLayout>
+                        </com.recircle.app.ui.components.ReCCard>
+
+                        <!-- 3. Processing Summary Card -->
+                        <com.recircle.app.ui.components.ReCCard
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            app:recCardCorner="20dp"
+                            app:recPadding="16dp"
+                            app:recVariant="glass">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:fontFamily="sans-serif-bold"
+                                        android:text="Recycling Processing Summary"
+                                        android:textColor="@color/rec_text_primary"
+                                        android:textSize="15sp" />
+
+                                    <com.recircle.app.ui.components.ReCBadge
+                                        android:id="@+id/badgeProcessingState"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        tools:text="Completed" />
+                                </LinearLayout>
+
+                                <TextView
+                                    android:id="@+id/txtProcessingNotesSummary"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:fontFamily="sans-serif"
+                                    android:textColor="@color/rec_text_tertiary"
+                                    android:textSize="12sp"
+                                    tools:text="Processing &amp; material recovery verified by factory operations." />
+                            </LinearLayout>
+                        </com.recircle.app.ui.components.ReCCard>
+
+                        <!-- 4. Reward Approval Form Card -->
+                        <com.recircle.app.ui.components.ReCCard
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            app:recCardCorner="20dp"
+                            app:recPadding="16dp"
+                            app:recVariant="glass">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif-bold"
+                                    android:text="Reward Approval Amounts"
+                                    android:textColor="@color/rec_text_primary"
+                                    android:textSize="15sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:fontFamily="sans-serif"
+                                    android:text="Reward Points"
+                                    android:textColor="@color/rec_text_tertiary"
+                                    android:textSize="12sp" />
+
+                                <com.recircle.app.ui.components.ReCTextField
+                                    android:id="@+id/inputRewardPoints"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    app:recHint="Enter reward points to credit..." />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:fontFamily="sans-serif"
+                                    android:text="Wallet Cash Amount (₹)"
+                                    android:textColor="@color/rec_text_tertiary"
+                                    android:textSize="12sp" />
+
+                                <com.recircle.app.ui.components.ReCTextField
+                                    android:id="@+id/inputWalletAmount"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    app:recHint="Enter cash amount (₹) to credit..." />
+                            </LinearLayout>
+                        </com.recircle.app.ui.components.ReCCard>
+
+                        <!-- 5. Reward Live Preview Card -->
+                        <com.recircle.app.ui.components.ReCCard
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            app:recCardCorner="20dp"
+                            app:recPadding="16dp"
+                            app:recVariant="glass">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif-bold"
+                                    android:text="Approval Live Preview"
+                                    android:textColor="@color/rec_text_primary"
+                                    android:textSize="15sp" />
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:orientation="horizontal">
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif"
+                                            android:text="Points Credit"
+                                            android:textColor="@color/rec_text_tertiary"
+                                            android:textSize="11sp" />
+
+                                        <TextView
+                                            android:id="@+id/txtPreviewPoints"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif-black"
+                                            android:textColor="@color/rec_primary"
+                                            android:textSize="18sp"
+                                            tools:text="+250 Points" />
+                                    </LinearLayout>
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif"
+                                            android:text="Wallet Cash Credit"
+                                            android:textColor="@color/rec_text_tertiary"
+                                            android:textSize="11sp" />
+
+                                        <TextView
+                                            android:id="@+id/txtPreviewWallet"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif-black"
+                                            android:textColor="@color/rec_success"
+                                            android:textSize="18sp"
+                                            tools:text="₹125.00" />
+                                    </LinearLayout>
+                                </LinearLayout>
+
+                                <View
+                                    android:layout_width="match_parent"
+                                    android:layout_height="1dp"
+                                    android:layout_marginVertical="10dp"
+                                    android:background="@color/rec_outline" />
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:fontFamily="sans-serif"
+                                        android:text="Recipient User"
+                                        android:textColor="@color/rec_text_tertiary"
+                                        android:textSize="12sp" />
+
+                                    <TextView
+                                        android:id="@+id/txtPreviewRecipient"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="sans-serif-bold"
+                                        android:textColor="@color/rec_text_primary"
+                                        android:textSize="13sp"
+                                        tools:text="John Doe" />
+                                </LinearLayout>
+                            </LinearLayout>
+                        </com.recircle.app.ui.components.ReCCard>
+
+                        <!-- 6. Confirmation Informational Banner Card -->
+                        <com.recircle.app.ui.components.ReCCard
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            app:recCardCorner="16dp"
+                            app:recPadding="14dp"
+                            app:recVariant="glass">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:src="@drawable/ic_success"
+                                    app:tint="@color/rec_success" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="10dp"
+                                    android:layout_weight="1"
+                                    android:fontFamily="sans-serif-medium"
+                                    android:text="The reward points and wallet balance will be credited directly to the user's account immediately upon approval."
+                                    android:textColor="@color/rec_text_secondary"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+                        </com.recircle.app.ui.components.ReCCard>
+
+                        <!-- 7. Reward Approval History Log Card -->
+                        <com.recircle.app.ui.components.ReCCard
+                            android:id="@+id/cardRewardHistory"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            app:recCardCorner="20dp"
+                            app:recPadding="16dp"
+                            app:recVariant="glass">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif-bold"
+                                    android:text="Recent Reward Approvals History"
+                                    android:textColor="@color/rec_text_primary"
+                                    android:textSize="16sp" />
+
+                                <View
+                                    android:layout_width="match_parent"
+                                    android:layout_height="1dp"
+                                    android:layout_marginVertical="10dp"
+                                    android:background="@color/rec_outline" />
+
+                                <androidx.recyclerview.widget.RecyclerView
+                                    android:id="@+id/rvRewardHistory"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:nestedScrollingEnabled="false"
+                                    tools:listitem="@layout/item_transaction_card" />
+                            </LinearLayout>
+                        </com.recircle.app.ui.components.ReCCard>
+
+                    </LinearLayout>
+                </androidx.core.widget.NestedScrollView>
+
+            </FrameLayout>
+        </com.recircle.app.ui.components.ReCPullRefreshLayout>
+
+    </LinearLayout>
+
+    <!-- Bottom Action Panel -->
+    <LinearLayout
+        android:id="@+id/layoutBottomActionPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@drawable/rec_glass_card_bg"
+        android:orientation="horizontal"
+        android:padding="16dp">
+
+        <com.recircle.app.ui.components.ReCButton
+            android:id="@+id/btnCancelApproval"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            app:recText="Cancel"
+            app:recVariant="outline" />
+
+        <com.recircle.app.ui.components.ReCButton
+            android:id="@+id/btnConfirmApprove"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1.2"
+            app:recText="Approve Reward"
+            app:recVariant="filled" />
+    </LinearLayout>
+
+</FrameLayout>

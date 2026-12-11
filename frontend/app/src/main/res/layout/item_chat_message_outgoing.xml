@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="end"
+    android:orientation="horizontal"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="4dp">
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_weight="1" />
+
+    <com.recircle.app.ui.components.ReCCard
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:recCardCorner="16dp"
+        app:recVariant="filled">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/txtOutgoingMessageText"
+                style="@style/ReC.Typography.BodyMedium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxWidth="260dp"
+                android:text="Great, thank you! I have packed the plastic waste."
+                android:textColor="@color/rec_text_primary" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginTop="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/txtOutgoingMessageTime"
+                    style="@style/ReC.Typography.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="09:16 AM"
+                    android:textColor="@color/rec_text_tertiary" />
+
+                <ImageView
+                    android:id="@+id/imgReadReceipt"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginStart="4dp"
+                    android:src="@drawable/ic_check"
+                    app:tint="@color/rec_primary" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.recircle.app.ui.components.ReCCard>
+
+</LinearLayout>

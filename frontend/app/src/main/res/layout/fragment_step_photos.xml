@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:paddingHorizontal="20dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Step Header -->
+        <TextView
+            style="@style/ReC.Typography.H1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Upload Photos"
+            android:textColor="@color/rec_text_primary" />
+
+        <TextView
+            style="@style/ReC.Typography.BodyMedium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="16dp"
+            android:text="Add clear photos of the recyclable waste (Maximum 5 images)."
+            android:textColor="@color/rec_text_secondary" />
+
+        <!-- Media Picker Action Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:orientation="horizontal">
+
+            <com.recircle.app.ui.components.ReCButton
+                android:id="@+id/btnCamera"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                app:recIconStart="@drawable/ic_camera"
+                app:recText="Take Photo"
+                app:recVariant="glass" />
+
+            <com.recircle.app.ui.components.ReCButton
+                android:id="@+id/btnGallery"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                app:recIconStart="@drawable/ic_gallery"
+                app:recText="Choose Gallery"
+                app:recVariant="glass" />
+        </LinearLayout>
+
+        <!-- Photos Grid Card Container -->
+        <com.recircle.app.ui.components.ReCCard
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:recCardCorner="18dp"
+            app:recVariant="glass">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/ReC.Typography.H2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Selected Images"
+                    android:textColor="@color/rec_text_primary" />
+
+                <TextView
+                    android:id="@+id/txtPhotoCount"
+                    style="@style/ReC.Typography.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginBottom="12dp"
+                    android:text="0 of 5 photos added"
+                    android:textColor="@color/rec_text_secondary" />
+
+                <com.recircle.app.ui.components.ReCImageGrid
+                    android:id="@+id/imageGridStep"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:recGridColumns="3"
+                    app:recMaxFiles="5" />
+
+            </LinearLayout>
+        </com.recircle.app.ui.components.ReCCard>
+
+    </LinearLayout>
+</ScrollView>

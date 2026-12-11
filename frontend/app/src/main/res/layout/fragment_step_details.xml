@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:paddingHorizontal="20dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Step Header -->
+        <TextView
+            style="@style/ReC.Typography.H1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Waste Details"
+            android:textColor="@color/rec_text_primary" />
+
+        <TextView
+            style="@style/ReC.Typography.BodyMedium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="16dp"
+            android:text="Provide title, weight estimation, and quantity details."
+            android:textColor="@color/rec_text_secondary" />
+
+        <!-- Form Card Container -->
+        <com.recircle.app.ui.components.ReCCard
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:recCardCorner="18dp"
+            app:recVariant="glass">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Title Input -->
+                <com.recircle.app.ui.components.ReCTextField
+                    android:id="@+id/inputTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:recHint="e.g. Stacked Cardboard &amp; Paper Bundle"
+                    app:recLabel="Waste Title *"
+                    app:recMaxLength="200"
+                    app:recPrefixIcon="@drawable/ic_edit"
+                    app:recRequired="true" />
+
+                <!-- Weight & Unit Row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <com.recircle.app.ui.components.ReCTextField
+                        android:id="@+id/inputWeight"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:layout_weight="1"
+                        app:recHint="e.g. 15.5"
+                        app:recInputType="number"
+                        app:recLabel="Approx Weight *"
+                        app:recRequired="true" />
+
+                    <com.recircle.app.ui.components.ReCTextField
+                        android:id="@+id/inputQuantity"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        app:recHint="e.g. 1"
+                        app:recInputType="number"
+                        app:recLabel="Quantity / Bundles" />
+                </LinearLayout>
+
+                <!-- Unit Selection Chips -->
+                <TextView
+                    style="@style/ReC.Typography.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Weight Measurement Unit"
+                    android:textColor="@color/rec_text_secondary" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="horizontal">
+
+                    <com.recircle.app.ui.components.ReCChip
+                        android:id="@+id/chipKg"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        app:recSelected="true"
+                        app:recText="Kilograms (kg)" />
+
+                    <com.recircle.app.ui.components.ReCChip
+                        android:id="@+id/chipLbs"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        app:recText="Pounds (lbs)" />
+
+                    <com.recircle.app.ui.components.ReCChip
+                        android:id="@+id/chipTons"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:recText="Tons" />
+                </LinearLayout>
+
+                <!-- Description Input -->
+                <com.recircle.app.ui.components.ReCTextField
+                    android:id="@+id/inputDescription"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    app:recHint="Describe condition, cleanliness, or packing method..."
+                    app:recInputType="multiline"
+                    app:recLabel="Description *"
+                    app:recMaxLength="500"
+                    app:recRequired="true" />
+
+                <!-- Special Notes Input -->
+                <com.recircle.app.ui.components.ReCTextField
+                    android:id="@+id/inputNotes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    app:recHint="Call before pickup / Gate code..."
+                    app:recLabel="Pickup Notes (Optional)" />
+
+            </LinearLayout>
+        </com.recircle.app.ui.components.ReCCard>
+
+    </LinearLayout>
+</ScrollView>

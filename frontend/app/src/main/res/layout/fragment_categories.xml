@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.recircle.app.ui.components.ReCPullRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/categoriesPullRefresh"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/rec_bg_emerald_glow"
+    tools:context=".ui.categories.CategoriesFragment">
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingBottom="40dp">
+
+                <!-- Top Toolbar -->
+                <com.recircle.app.ui.components.ReCToolbar
+                    android:id="@+id/categoriesToolbar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:recSubtitle="Browse recyclable materials"
+                    app:recTitle="Waste Categories" />
+
+                <!-- Header Typography -->
+                <TextView
+                    style="@style/ReC.Typography.H1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Choose a Waste Category"
+                    android:textColor="@color/rec_text_primary" />
+
+                <TextView
+                    style="@style/ReC.Typography.BodyMedium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Browse all recyclable categories and discover their reward rates."
+                    android:textColor="@color/rec_text_secondary" />
+
+                <!-- Search & Filter Controls Row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.recircle.app.ui.components.ReCTextField
+                        android:id="@+id/inputCategorySearch"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:layout_weight="1"
+                        app:recHint="Search categories..."
+                        app:recIconStart="@drawable/ic_search"
+                        app:recInputType="search" />
+
+                    <com.recircle.app.ui.components.ReCButton
+                        android:id="@+id/btnOpenFilter"
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
+                        app:recIconStart="@drawable/ic_filter"
+                        app:recVariant="glass" />
+                </LinearLayout>
+
+                <!-- Active Filter Chip Row -->
+                <LinearLayout
+                    android:id="@+id/layoutActiveFilter"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <TextView
+                        style="@style/ReC.Typography.Caption"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:text="Sorted by:"
+                        android:textColor="@color/rec_text_secondary" />
+
+                    <com.recircle.app.ui.components.ReCChip
+                        android:id="@+id/chipActiveSort"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:recSelected="true"
+                        app:recText="A → Z" />
+                </LinearLayout>
+
+                <!-- Categories Grid RecyclerView & States -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvCategories"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:clipToPadding="false"
+                        android:nestedScrollingEnabled="false"
+                        tools:listitem="@layout/item_category_card" />
+
+                    <com.recircle.app.ui.components.ReCEmptyState
+                        android:id="@+id/emptyCategoriesState"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="gone"
+                        app:recActionText="Refresh"
+                        app:recEmptyBody="No recycling categories are currently available. Please check again later."
+                        app:recEmptyIcon="@drawable/ic_leaf"
+                        app:recEmptyTitle="No Categories Available" />
+
+                    <com.recircle.app.ui.components.ReCShimmer
+                        android:id="@+id/shimmerCategories"
+                        android:layout_width="match_parent"
+                        android:layout_height="240dp"
+                        android:visibility="gone" />
+                </FrameLayout>
+
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</com.recircle.app.ui.components.ReCPullRefreshLayout>

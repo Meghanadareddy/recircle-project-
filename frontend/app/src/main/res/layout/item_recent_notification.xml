@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.recircle.app.ui.components.ReCCard xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    app:recCardCorner="16dp"
+    app:recVariant="glass">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <View
+            android:id="@+id/viewUnreadDot"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/rec_toolbar_glass" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/txtNotifTitle"
+                style="@style/ReC.Typography.H3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pickup Confirmed"
+                android:textColor="@color/rec_text_primary" />
+
+            <TextView
+                android:id="@+id/txtNotifMessage"
+                style="@style/ReC.Typography.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Your recyclable waste pickup has been scheduled."
+                android:textColor="@color/rec_text_secondary" />
+        </LinearLayout>
+    </LinearLayout>
+</com.recircle.app.ui.components.ReCCard>

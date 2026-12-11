@@ -1,0 +1,13 @@
+{
+  "name": "recircle-selenium-tests",
+  "version": "1.0.0",
+  "description": "Selenium Webdriver End-to-End Test Suite for ReCircle Web Frontend",
+  "main": "tests/login-tests.js",
+  "scripts": {
+    "test": "node tests/login-tests.js",
+    "generate-excel": "python generate_excel_report.py"
+  },
+  "dependencies": {
+    "selenium-webdriver": "^4.28.0"
+  }
+}

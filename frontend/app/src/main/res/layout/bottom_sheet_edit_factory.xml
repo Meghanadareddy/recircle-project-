@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <!-- Title Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="sans-serif-bold"
+            android:text="Edit Factory Profile"
+            android:textColor="@color/rec_text_primary"
+            android:textSize="20sp" />
+
+        <ImageView
+            android:id="@+id/btnCloseEditFactorySheet"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Close"
+            android:padding="4dp"
+            android:src="@drawable/ic_close"
+            app:tint="@color/rec_text_secondary" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginVertical="14dp"
+        android:background="@color/rec_outline" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="320dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <com.recircle.app.ui.components.ReCTextField
+                android:id="@+id/inputEditFactoryName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                app:recHint="Factory Center Name"
+                app:recInputType="text" />
+
+            <com.recircle.app.ui.components.ReCTextField
+                android:id="@+id/inputEditFactoryPhone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                app:recHint="Contact Phone Number"
+                app:recInputType="phone" />
+
+            <com.recircle.app.ui.components.ReCTextField
+                android:id="@+id/inputEditFactoryEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                app:recHint="Business Email Address"
+                app:recInputType="email" />
+
+            <com.recircle.app.ui.components.ReCTextField
+                android:id="@+id/inputEditFactoryWebsite"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                app:recHint="Official Website URL"
+                app:recInputType="text" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Factory Location"
+                    android:textColor="@color/rec_text_primary"
+                    android:textSize="14sp" />
+
+                <com.recircle.app.ui.components.ReCButton
+                    android:id="@+id/btnDetectGpsLocation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:recText="Detect GPS"
+                    app:recVariant="outline" />
+            </LinearLayout>
+
+            <com.recircle.app.ui.components.ReCTextField
+                android:id="@+id/inputEditFactoryAddress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                app:recHint="Street Address"
+                app:recInputType="text" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:orientation="horizontal">
+
+                <com.recircle.app.ui.components.ReCTextField
+                    android:id="@+id/inputEditFactoryCity"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    app:recHint="City"
+                    app:recInputType="text" />
+
+                <com.recircle.app.ui.components.ReCTextField
+                    android:id="@+id/inputEditFactoryState"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_weight="1"
+                    app:recHint="State"
+                    app:recInputType="text" />
+            </LinearLayout>
+
+            <com.recircle.app.ui.components.ReCTextField
+                android:id="@+id/inputEditFactoryPincode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                app:recHint="Postal Pincode"
+                app:recInputType="number" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginVertical="14dp"
+        android:background="@color/rec_outline" />
+
+    <!-- Footer Action -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <com.recircle.app.ui.components.ReCButton
+            android:id="@+id/btnCancelEditFactory"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            app:recText="Cancel"
+            app:recVariant="outline" />
+
+        <com.recircle.app.ui.components.ReCButton
+            android:id="@+id/btnSubmitEditFactory"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1.2"
+            app:recText="Save Changes"
+            app:recVariant="filled" />
+    </LinearLayout>
+
+</LinearLayout>

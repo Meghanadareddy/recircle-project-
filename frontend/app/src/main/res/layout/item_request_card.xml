@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.recircle.app.ui.components.ReCCard xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    app:recCardCorner="18dp"
+    app:recVariant="glass">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Top Header: Request ID + Status Badge -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/txtRequestId"
+                    style="@style/ReC.Typography.H3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Pickup #1042"
+                    android:textColor="@color/rec_text_primary" />
+
+                <TextView
+                    android:id="@+id/txtRequestFactoryName"
+                    style="@style/ReC.Typography.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Green Tech Recycling Partner"
+                    android:textColor="@color/rec_text_secondary" />
+            </LinearLayout>
+
+            <com.recircle.app.ui.components.ReCBadge
+                android:id="@+id/badgeRequestStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <!-- Address & Weight -->
+        <TextView
+            android:id="@+id/txtRequestWeightPrice"
+            style="@style/ReC.Typography.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Weight: 14.5 kg • Estimated Value: ₹150.00"
+            android:textColor="@color/rec_primary" />
+
+        <TextView
+            android:id="@+id/txtRequestSchedule"
+            style="@style/ReC.Typography.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="📅 Scheduled: Aug 6, 2026 • 09:00 - 12:00"
+            android:textColor="@color/rec_text_tertiary" />
+
+        <!-- Driver Info (if assigned) -->
+        <TextView
+            android:id="@+id/txtDriverInfo"
+            style="@style/ReC.Typography.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="🚚 Driver: Ramesh Kumar (KA-01-ME-1234)"
+            android:textColor="@color/rec_text_secondary"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <!-- Progress Bar Indicator -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <View
+                android:id="@+id/stepReqCreated"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="3dp"
+                android:layout_weight="1"
+                android:background="@drawable/rec_progress_indicator_active" />
+
+            <View
+                android:id="@+id/stepReqAccepted"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="3dp"
+                android:layout_weight="1"
+                android:background="@drawable/rec_progress_indicator_inactive" />
+
+            <View
+                android:id="@+id/stepReqScheduled"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="3dp"
+                android:layout_weight="1"
+                android:background="@drawable/rec_progress_indicator_inactive" />
+
+            <View
+                android:id="@+id/stepReqInTransit"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="3dp"
+                android:layout_weight="1"
+                android:background="@drawable/rec_progress_indicator_inactive" />
+
+            <View
+                android:id="@+id/stepReqCompleted"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/rec_progress_indicator_inactive" />
+        </LinearLayout>
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="8dp"
+            android:background="@color/rec_outline" />
+
+        <!-- Card Action Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.recircle.app.ui.components.ReCButton
+                android:id="@+id/btnRequestDetails"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                app:recIconStart="@drawable/ic_eye"
+                app:recText="Details"
+                app:recVariant="glass" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <com.recircle.app.ui.components.ReCButton
+                android:id="@+id/btnRequestTrack"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:recIconStart="@drawable/ic_truck"
+                app:recText="Track Pickup"
+                app:recVariant="filled" />
+        </LinearLayout>
+    </LinearLayout>
+</com.recircle.app.ui.components.ReCCard>

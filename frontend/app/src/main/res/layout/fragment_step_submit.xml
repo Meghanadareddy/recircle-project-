@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:paddingHorizontal="20dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Step Header -->
+        <TextView
+            style="@style/ReC.Typography.H1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Final Confirmation"
+            android:textColor="@color/rec_text_primary" />
+
+        <TextView
+            style="@style/ReC.Typography.BodyMedium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="16dp"
+            android:text="Review estimated eco rewards and publish your listing."
+            android:textColor="@color/rec_text_secondary" />
+
+        <!-- Estimated Eco Reward Banner Card -->
+        <com.recircle.app.ui.components.ReCCard
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:recCardCorner="24dp"
+            app:recVariant="glass">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingVertical="12dp">
+
+                <TextView
+                    style="@style/ReC.Typography.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Estimated Eco Reward Points"
+                    android:textColor="@color/rec_text_secondary" />
+
+                <TextView
+                    android:id="@+id/txtEstimatedReward"
+                    style="@style/ReC.Typography.Display"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="₹180.00"
+                    android:textColor="@color/rec_primary" />
+
+                <TextView
+                    style="@style/ReC.Typography.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Credited upon verified pickup completion"
+                    android:textColor="@color/rec_text_tertiary" />
+            </LinearLayout>
+        </com.recircle.app.ui.components.ReCCard>
+
+        <!-- Final Summary Breakdown Card -->
+        <com.recircle.app.ui.components.ReCCard
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:recCardCorner="18dp"
+            app:recVariant="glass">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/ReC.Typography.H2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Listing Breakdown"
+                    android:textColor="@color/rec_text_primary" />
+
+                <TextView
+                    android:id="@+id/txtFinalCategory"
+                    style="@style/ReC.Typography.BodyMedium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Category: Paper &amp; Cardboard"
+                    android:textColor="@color/rec_text_primary" />
+
+                <TextView
+                    android:id="@+id/txtFinalTitle"
+                    style="@style/ReC.Typography.BodyMedium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Title: Old Newspaper bundle"
+                    android:textColor="@color/rec_text_secondary" />
+
+                <TextView
+                    android:id="@+id/txtFinalWeight"
+                    style="@style/ReC.Typography.BodyMedium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Weight: 15.0 kg"
+                    android:textColor="@color/rec_text_secondary" />
+
+                <TextView
+                    android:id="@+id/txtFinalPhotos"
+                    style="@style/ReC.Typography.BodyMedium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Photos: 2 images attached"
+                    android:textColor="@color/rec_text_secondary" />
+
+                <TextView
+                    android:id="@+id/txtFinalAddress"
+                    style="@style/ReC.Typography.BodyMedium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Pickup: 123 Indiranagar, Bangalore"
+                    android:textColor="@color/rec_text_secondary" />
+
+            </LinearLayout>
+        </com.recircle.app.ui.components.ReCCard>
+
+        <!-- Submitting Progress Container -->
+        <LinearLayout
+            android:id="@+id/layoutSubmitting"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/txtSubmitStatus"
+                style="@style/ReC.Typography.BodyMedium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="8dp"
+                android:text="Publishing waste listing..."
+                android:textColor="@color/rec_primary" />
+
+            <com.recircle.app.ui.components.ReCProgressBar
+                android:id="@+id/progressSubmit"
+                android:layout_width="match_parent"
+                android:layout_height="8dp"
+                app:recCurrentStep="1"
+                app:recStepCount="100" />
+        </LinearLayout>
+
+        <!-- Success Container Overlay -->
+        <com.recircle.app.ui.components.ReCCard
+            android:id="@+id/cardSuccess"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:recCardCorner="24dp"
+            app:recVariant="glass">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingVertical="16dp">
+
+                <ImageView
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:src="@drawable/ic_check"
+                    app:tint="@color/rec_primary" />
+
+                <TextView
+                    style="@style/ReC.Typography.H1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Listing Published!"
+                    android:textColor="@color/rec_text_primary" />
+
+                <TextView
+                    style="@style/ReC.Typography.BodyMedium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="16dp"
+                    android:text="Your waste listing is active. Nearby recycling factories can now submit pickup offers."
+                    android:textColor="@color/rec_text_secondary" />
+
+                <com.recircle.app.ui.components.ReCButton
+                    android:id="@+id/btnViewListings"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    app:recText="View My Listings"
+                    app:recVariant="filled" />
+
+            </LinearLayout>
+        </com.recircle.app.ui.components.ReCCard>
+
+    </LinearLayout>
+</ScrollView>

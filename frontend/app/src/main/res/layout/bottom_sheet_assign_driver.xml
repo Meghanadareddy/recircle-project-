@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <!-- Header Title & Close -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="sans-serif-bold"
+            android:text="Assign Fleet Driver"
+            android:textColor="@color/rec_text_primary"
+            android:textSize="20sp" />
+
+        <ImageView
+            android:id="@+id/btnCloseAssignSheet"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Close"
+            android:padding="4dp"
+            android:src="@drawable/ic_close"
+            app:tint="@color/rec_text_secondary" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginVertical="14dp"
+        android:background="@color/rec_outline" />
+
+    <!-- Driver Search Bar -->
+    <com.recircle.app.ui.components.ReCSearchBar
+        android:id="@+id/inputSearchDriver"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:recPlaceholder="Search driver name or vehicle number..." />
+
+    <!-- Drivers List Container -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvAvailableDrivers"
+        android:layout_width="match_parent"
+        android:layout_height="240dp"
+        android:layout_marginTop="12dp"
+        android:clipToPadding="false" />
+
+    <!-- Empty Drivers Display -->
+    <com.recircle.app.ui.components.ReCEmptyState
+        android:id="@+id/emptyStateDrivers"
+        android:layout_width="match_parent"
+        android:layout_height="180dp"
+        android:layout_marginTop="12dp"
+        android:visibility="gone"
+        app:recEmptyBody="No fleet drivers found registered under your factory."
+        app:recEmptyIcon="@drawable/ic_truck"
+        app:recEmptyTitle="No Drivers Registered"
+        app:recShowButton="false" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        android:background="@color/rec_outline" />
+
+    <!-- Footer Actions -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <com.recircle.app.ui.components.ReCButton
+            android:id="@+id/btnAddDriverQuick"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            app:recText="Add New Driver"
+            app:recVariant="outline" />
+
+        <com.recircle.app.ui.components.ReCButton
+            android:id="@+id/btnConfirmAssign"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1.2"
+            app:recText="Confirm Assignment"
+            app:recVariant="filled" />
+    </LinearLayout>
+
+</LinearLayout>

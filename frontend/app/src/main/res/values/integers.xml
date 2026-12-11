@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Motion System Duration Tokens (ms) -->
+    <integer name="motion_fast">120</integer>
+    <integer name="motion_normal">220</integer>
+    <integer name="motion_medium">320</integer>
+    <integer name="motion_slow">450</integer>
+</resources>

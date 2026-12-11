@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.recircle.app.ui.components.ReCCard xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardDriverSelection"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    app:recCardCorner="16dp"
+    app:recClickable="true"
+    app:recPadding="12dp"
+    app:recVariant="glass">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.recircle.app.ui.components.ReCAvatar
+            android:id="@+id/avatarSelectDriver"
+            android:layout_width="44dp"
+            android:layout_height="44dp" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/txtSelectDriverName"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif-bold"
+                    android:maxLines="1"
+                    android:textColor="@color/rec_text_primary"
+                    android:textSize="14sp"
+                    tools:text="Rajesh Kumar" />
+
+                <TextView
+                    android:id="@+id/txtDriverStatusTag"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/rec_glass_card_bg"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif-medium"
+                    android:maxLines="1"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="3dp"
+                    android:singleLine="true"
+                    android:textColor="@color/rec_primary"
+                    android:textSize="10sp"
+                    tools:text="Available" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtSelectDriverDetails"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="sans-serif"
+                android:textColor="@color/rec_text_tertiary"
+                android:textSize="12sp"
+                tools:text="KA-01-ME-1234 • Truck • ★ 4.9" />
+        </LinearLayout>
+
+        <com.recircle.app.ui.components.ReCChip
+            android:id="@+id/chipSelectDriver"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:recText="Select" />
+
+    </LinearLayout>
+</com.recircle.app.ui.components.ReCCard>

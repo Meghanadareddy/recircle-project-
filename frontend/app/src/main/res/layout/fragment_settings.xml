@@ -1,0 +1,522 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/rec_bg_emerald_glow"
+    tools:context=".ui.settings.SettingsFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- 1. ReC Toolbar -->
+        <com.recircle.app.ui.components.ReCToolbar
+            android:id="@+id/toolbarSettings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:recShowNavigation="true"
+            app:recSubtitle="Manage account preferences &amp; application security"
+            app:recTitle="Settings" />
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="120dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- 2. Account Profile Glass Card -->
+                <com.recircle.app.ui.components.ReCCard
+                    android:id="@+id/cardSettingsAccount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    app:recCardCorner="20dp"
+                    app:recVariant="glass">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <FrameLayout
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:background="@drawable/rec_emerald_glass_circle"
+                                android:padding="2dp">
+
+                                <ImageView
+                                    android:id="@+id/imgSettingsAvatar"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:scaleType="centerCrop"
+                                    android:src="@drawable/ic_user"
+                                    app:tint="@color/rec_primary" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/txtSettingsUserName"
+                                    style="@style/ReC.Typography.H2"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="ReCircle User"
+                                    android:textColor="@color/rec_text_primary" />
+
+                                <TextView
+                                    android:id="@+id/txtSettingsUserEmail"
+                                    style="@style/ReC.Typography.BodySmall"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="user@recircle.app"
+                                    android:textColor="@color/rec_text_secondary" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginVertical="12dp"
+                            android:background="@color/rec_outline" />
+
+                        <!-- Factory Specific Action Rows -->
+                        <LinearLayout
+                            android:id="@+id/rowActionFactoryProfile"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:background="?attr/selectableItemBackground"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:visibility="gone">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_building"
+                                app:tint="@color/rec_primary" />
+
+                            <TextView
+                                style="@style/ReC.Typography.BodyMedium"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:text="Factory Business Profile &amp; Location"
+                                android:textColor="@color/rec_text_primary" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/rowActionRewardApprovals"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:background="?attr/selectableItemBackground"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:visibility="gone">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_medal"
+                                app:tint="@color/rec_primary" />
+
+                            <TextView
+                                style="@style/ReC.Typography.BodyMedium"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:text="Transfer Rewards &amp; Approvals"
+                                android:textColor="@color/rec_text_primary" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/rowActionProcessing"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:background="?attr/selectableItemBackground"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:visibility="gone">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_process"
+                                app:tint="@color/rec_primary" />
+
+                            <TextView
+                                style="@style/ReC.Typography.BodyMedium"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:text="Waste Processing Pipeline"
+                                android:textColor="@color/rec_text_primary" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/rowActionFactoryAnalytics"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:background="?attr/selectableItemBackground"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:visibility="gone">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_chart"
+                                app:tint="@color/rec_primary" />
+
+                            <TextView
+                                style="@style/ReC.Typography.BodyMedium"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:text="Factory Operational Analytics"
+                                android:textColor="@color/rec_text_primary" />
+                        </LinearLayout>
+
+                        <!-- Edit Profile Row -->
+                        <LinearLayout
+                            android:id="@+id/rowActionEditProfile"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:background="?attr/selectableItemBackground"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_user"
+                                app:tint="@color/rec_primary" />
+
+                            <TextView
+                                style="@style/ReC.Typography.BodyMedium"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:text="Edit Personal Details"
+                                android:textColor="@color/rec_text_primary" />
+                        </LinearLayout>
+
+                        <!-- Wallet Row -->
+                        <LinearLayout
+                            android:id="@+id/rowActionWallet"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:background="?attr/selectableItemBackground"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_wallet"
+                                app:tint="@color/rec_primary" />
+
+                            <TextView
+                                style="@style/ReC.Typography.BodyMedium"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:text="Wallet &amp; Cash Rewards"
+                                android:textColor="@color/rec_text_primary" />
+                        </LinearLayout>
+
+                        <!-- Transaction History Row -->
+                        <LinearLayout
+                            android:id="@+id/rowActionTransactions"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:background="?attr/selectableItemBackground"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_clock"
+                                app:tint="@color/rec_primary" />
+
+                            <TextView
+                                style="@style/ReC.Typography.BodyMedium"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:text="Transaction History Ledger"
+                                android:textColor="@color/rec_text_primary" />
+                        </LinearLayout>
+
+                        <!-- Notifications Row -->
+                        <LinearLayout
+                            android:id="@+id/rowActionNotifications"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:background="?attr/selectableItemBackground"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_bell"
+                                app:tint="@color/rec_primary" />
+
+                            <TextView
+                                style="@style/ReC.Typography.BodyMedium"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:text="Notifications Center"
+                                android:textColor="@color/rec_text_primary" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.recircle.app.ui.components.ReCCard>
+
+                <!-- Role Mode Switcher Card -->
+                <com.recircle.app.ui.components.ReCCard
+                    android:id="@+id/cardSettingsRoleMode"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    app:recCardCorner="20dp"
+                    app:recVariant="glass">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/ReC.Typography.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="ROLE &amp; WORKSPACE MODE"
+                            android:textColor="@color/rec_text_tertiary" />
+
+                        <TextView
+                            android:id="@+id/txtCurrentRoleLabel"
+                            style="@style/ReC.Typography.BodyMedium"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="Active Role: Recycler User"
+                            android:textColor="@color/rec_text_primary" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:orientation="horizontal">
+
+                            <com.recircle.app.ui.components.ReCButton
+                                android:id="@+id/btnSwitchRecyclerRole"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="6dp"
+                                android:layout_weight="1"
+                                app:recText="Recycler Mode"
+                                app:recVariant="outline" />
+
+                            <com.recircle.app.ui.components.ReCButton
+                                android:id="@+id/btnSwitchFactoryRole"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:layout_weight="1"
+                                app:recText="Factory Mode"
+                                app:recVariant="filled" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.recircle.app.ui.components.ReCCard>
+
+                <!-- 3. Appearance Options -->
+                <com.recircle.app.ui.components.ReCCard
+                    android:id="@+id/cardSettingsAppearance"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    app:recCardCorner="20dp"
+                    app:recVariant="glass">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/ReC.Typography.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="APPEARANCE"
+                            android:textColor="@color/rec_text_tertiary" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                style="@style/ReC.Typography.BodyMedium"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Dark Theme Glassmorphism"
+                                android:textColor="@color/rec_text_primary" />
+
+                            <com.recircle.app.ui.components.ReCToggle
+                                android:id="@+id/toggleDarkMode"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                app:recChecked="true" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.recircle.app.ui.components.ReCCard>
+
+                <!-- 4. Storage & Cache Card -->
+                <com.recircle.app.ui.components.ReCCard
+                    android:id="@+id/cardSettingsStorage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    app:recCardCorner="20dp"
+                    app:recVariant="glass">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/ReC.Typography.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="STORAGE &amp; CACHE"
+                            android:textColor="@color/rec_text_tertiary" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    style="@style/ReC.Typography.BodyMedium"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Temporary App Cache"
+                                    android:textColor="@color/rec_text_primary" />
+
+                                <TextView
+                                    android:id="@+id/txtCacheSize"
+                                    style="@style/ReC.Typography.Caption"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:text="0.0 MB"
+                                    android:textColor="@color/rec_text_tertiary" />
+                            </LinearLayout>
+
+                            <com.recircle.app.ui.components.ReCButton
+                                android:id="@+id/btnClearCache"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                app:recText="Clear Cache"
+                                app:recVariant="outline" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.recircle.app.ui.components.ReCCard>
+
+                <!-- 5. About Section Card -->
+                <com.recircle.app.ui.components.ReCCard
+                    android:id="@+id/cardSettingsAbout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    app:recCardCorner="20dp"
+                    app:recVariant="glass">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/ReC.Typography.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="ABOUT RECIRCLE"
+                            android:textColor="@color/rec_text_tertiary" />
+
+                        <TextView
+                            android:id="@+id/txtAppVersion"
+                            style="@style/ReC.Typography.BodyMedium"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="Version 1.0.0 (Build 1)"
+                            android:textColor="@color/rec_text_primary" />
+
+                        <TextView
+                            style="@style/ReC.Typography.Caption"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="ReCircle Enterprise Android Platform"
+                            android:textColor="@color/rec_text_tertiary" />
+                    </LinearLayout>
+                </com.recircle.app.ui.components.ReCCard>
+
+                <!-- 6. Logout Button -->
+                <com.recircle.app.ui.components.ReCButton
+                    android:id="@+id/btnSettingsLogout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="24dp"
+                    app:recText="Sign Out Account"
+                    app:recVariant="error" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </LinearLayout>
+
+</FrameLayout>

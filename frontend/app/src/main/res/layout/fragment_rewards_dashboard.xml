@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/rec_bg_emerald_glow"
+    tools:context=".ui.rewards.RewardsDashboardFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Pinned Glass Toolbar -->
+        <com.recircle.app.ui.components.ReCToolbar
+            android:id="@+id/toolbarRewardsDashboard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:recShowNavigation="false"
+            app:recSubtitle="Track your recycling achievements"
+            app:recTitle="Rewards &amp; Wallet" />
+
+        <!-- Pull to Refresh -->
+        <com.recircle.app.ui.components.ReCPullRefreshLayout
+            android:id="@+id/pullRefreshRewardsDashboard"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.core.widget.NestedScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:fillViewport="true"
+                android:paddingBottom="100dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                <!-- Shimmer Loading -->
+                <com.recircle.app.ui.components.ReCShimmer
+                    android:id="@+id/shimmerRewardsDashboard"
+                    android:layout_width="match_parent"
+                    android:layout_height="400dp"
+                    android:layout_margin="20dp"
+                    android:visibility="gone" />
+
+                <!-- Error Empty State -->
+                <com.recircle.app.ui.components.ReCEmptyState
+                    android:id="@+id/emptyStateRewardsDashboard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="20dp"
+                    android:visibility="gone"
+                    app:recActionText="Retry"
+                    app:recEmptyBody="Unable to load reward dashboard analytics."
+                    app:recEmptyTitle="Analytics Unavailable"
+                    app:recShowButton="true" />
+
+                <!-- Main Content Container -->
+                <LinearLayout
+                    android:id="@+id/containerRewardsContent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="20dp"
+                    android:paddingTop="12dp">
+
+                    <!-- Hero Reward Balance Card -->
+                    <com.recircle.app.ui.components.ReCCard
+                        android:id="@+id/cardRewardHero"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        app:recCardCorner="22dp"
+                        app:recVariant="glass">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        style="@style/ReC.Typography.Caption"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="REWARD POINTS"
+                                        android:textColor="@color/rec_text_tertiary" />
+
+                                    <TextView
+                                        android:id="@+id/txtHeroRewardPoints"
+                                        style="@style/ReC.Typography.Display"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="2dp"
+                                        android:text="2,450"
+                                        android:textColor="@color/rec_primary" />
+                                </LinearLayout>
+
+                                <com.recircle.app.ui.components.ReCBadge
+                                    android:id="@+id/badgeHeroTier"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    app:recText="Gold Member" />
+                            </LinearLayout>
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:layout_marginVertical="12dp"
+                                android:background="@color/rec_outline" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    style="@style/ReC.Typography.BodyMedium"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="Cashback Wallet Balance"
+                                    android:textColor="@color/rec_text_secondary" />
+
+                                <TextView
+                                    android:id="@+id/txtHeroWalletBalance"
+                                    style="@style/ReC.Typography.H2"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="₹450.00"
+                                    android:textColor="@color/rec_text_primary" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </com.recircle.app.ui.components.ReCCard>
+
+                    <!-- Wallet & Analytics Summary Card -->
+                    <com.recircle.app.ui.components.ReCCard
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        app:recCardCorner="18dp"
+                        app:recVariant="glass">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/ReC.Typography.H3"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Lifetime Impact &amp; Analytics"
+                                android:textColor="@color/rec_text_primary" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp"
+                                android:orientation="horizontal">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        style="@style/ReC.Typography.Caption"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="Lifetime Points"
+                                        android:textColor="@color/rec_text_tertiary" />
+
+                                    <TextView
+                                        android:id="@+id/txtLifetimePoints"
+                                        style="@style/ReC.Typography.H2"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="2dp"
+                                        android:text="5,200"
+                                        android:textColor="@color/rec_text_primary" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        style="@style/ReC.Typography.Caption"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="This Month"
+                                        android:textColor="@color/rec_text_tertiary" />
+
+                                    <TextView
+                                        android:id="@+id/txtMonthlyRewards"
+                                        style="@style/ReC.Typography.H2"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="2dp"
+                                        android:text="+850"
+                                        android:textColor="@color/rec_primary" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp"
+                                android:orientation="horizontal">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        style="@style/ReC.Typography.Caption"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="Completed Pickups"
+                                        android:textColor="@color/rec_text_tertiary" />
+
+                                    <TextView
+                                        android:id="@+id/txtCompletedPickups"
+                                        style="@style/ReC.Typography.H2"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="2dp"
+                                        android:text="14"
+                                        android:textColor="@color/rec_text_primary" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        style="@style/ReC.Typography.Caption"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="Leaderboard Rank"
+                                        android:textColor="@color/rec_text_tertiary" />
+
+                                    <TextView
+                                        android:id="@+id/txtLeaderboardRank"
+                                        style="@style/ReC.Typography.H2"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="2dp"
+                                        android:text="#3"
+                                        android:textColor="@color/rec_primary" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                        </LinearLayout>
+                    </com.recircle.app.ui.components.ReCCard>
+
+                    <!-- Recent Transactions Header & List -->
+                    <TextView
+                        style="@style/ReC.Typography.H3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:text="Recent Reward History"
+                        android:textColor="@color/rec_text_primary" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvRecentRewardTransactions"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false" />
+
+                    <com.recircle.app.ui.components.ReCEmptyState
+                        android:id="@+id/emptyStateTransactions"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="12dp"
+                        android:visibility="gone"
+                        app:recEmptyBody="Complete recycling pickups to earn reward points."
+                        app:recEmptyIcon="@drawable/ic_empty_history"
+                        app:recEmptyTitle="No Reward Activity"
+                        app:recShowButton="false" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </com.recircle.app.ui.components.ReCPullRefreshLayout>
+    </LinearLayout>
+
+</FrameLayout>

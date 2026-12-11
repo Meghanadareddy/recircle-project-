@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/rec_bg_emerald_glow"
+    tools:context=".ui.chat.ChatFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Glass Toolbar -->
+        <com.recircle.app.ui.components.ReCToolbar
+            android:id="@+id/toolbarChat"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:recShowNavigation="true"
+            app:recSubtitle="Verified Recycling Partner"
+            app:recTitle="Factory Communication" />
+
+        <!-- Pull to Refresh Container -->
+        <com.recircle.app.ui.components.ReCPullRefreshLayout
+            android:id="@+id/pullRefreshChat"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <!-- Shimmer Loading -->
+                <com.recircle.app.ui.components.ReCShimmer
+                    android:id="@+id/shimmerChat"
+                    android:layout_width="match_parent"
+                    android:layout_height="300dp"
+                    android:layout_margin="20dp"
+                    android:visibility="gone" />
+
+                <!-- Error / Closed Empty State -->
+                <com.recircle.app.ui.components.ReCEmptyState
+                    android:id="@+id/emptyStateChat"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_margin="20dp"
+                    android:visibility="gone"
+                    app:recActionText="Retry"
+                    app:recEmptyBody="This conversation is no longer active."
+                    app:recEmptyTitle="Chat Closed"
+                    app:recShowButton="true" />
+
+                <!-- Chat Messages List -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvChatMessages"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="false"
+                    android:paddingVertical="12dp" />
+            </FrameLayout>
+
+        </com.recircle.app.ui.components.ReCPullRefreshLayout>
+
+        <!-- Message Composer Bottom Panel -->
+        <com.recircle.app.ui.components.ReCCard
+            android:id="@+id/cardMessageComposer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="12dp"
+            app:recCardCorner="20dp"
+            app:recVariant="glass">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.recircle.app.ui.components.ReCTextField
+                    android:id="@+id/inputChatMessage"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    app:recHint="Type a message..."
+                    app:recVariant="glass" />
+
+                <com.recircle.app.ui.components.ReCButton
+                    android:id="@+id/btnSendChatMessage"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:recIconStart="@drawable/ic_send"
+                    app:recText="Send"
+                    app:recVariant="filled" />
+            </LinearLayout>
+        </com.recircle.app.ui.components.ReCCard>
+
+    </LinearLayout>
+
+</FrameLayout>

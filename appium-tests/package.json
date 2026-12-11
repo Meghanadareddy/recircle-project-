@@ -1,0 +1,13 @@
+{
+  "name": "recircle-appium-tests",
+  "version": "1.0.0",
+  "description": "Appium Mobile End-to-End Automation Test Suite for ReCircle Android Application",
+  "main": "tests/appium-login-tests.js",
+  "scripts": {
+    "test": "node tests/appium-login-tests.js",
+    "generate-excel": "python generate_excel_report.py"
+  },
+  "dependencies": {
+    "webdriverio": "^8.40.0"
+  }
+}

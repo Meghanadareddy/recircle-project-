@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.recircle.app.ui.components.ReCCard xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="6dp"
+    app:recCardCorner="18dp"
+    app:recVariant="glass">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Top Header Icon & Chevron Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/rec_toolbar_glass">
+
+                <ImageView
+                    android:id="@+id/imgCategoryIcon"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="Category Icon"
+                    android:src="@drawable/ic_leaf"
+                    app:tint="@color/rec_primary" />
+            </FrameLayout>
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="Select"
+                android:src="@drawable/ic_forward"
+                app:tint="@color/rec_text_tertiary" />
+        </LinearLayout>
+
+        <!-- Category Title -->
+        <TextView
+            android:id="@+id/txtCategoryName"
+            style="@style/ReC.Typography.H3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Category Name"
+            android:textColor="@color/rec_text_primary" />
+
+        <!-- Reward Rate Badge -->
+        <TextView
+            android:id="@+id/txtRewardRate"
+            style="@style/ReC.Typography.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="₹15 / kg"
+            android:textColor="@color/rec_primary" />
+
+        <!-- Short Description -->
+        <TextView
+            android:id="@+id/txtCategoryDescription"
+            style="@style/ReC.Typography.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text="Recyclable waste category description details."
+            android:textColor="@color/rec_text_secondary" />
+
+    </LinearLayout>
+</com.recircle.app.ui.components.ReCCard>

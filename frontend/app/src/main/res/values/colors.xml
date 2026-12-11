@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ReCircle Dark Theme Authoritative Color Tokens -->
+    <color name="rec_background">#080E09</color>
+    <color name="rec_surface">#0F1A11</color>
+    <color name="rec_surface_2">#162019</color>
+    <color name="rec_surface_variant">#162019</color>
+    <color name="rec_surface_inverse">#F5F5F5</color>
+
+    <color name="rec_primary">#22C55E</color>
+    <color name="rec_primary_container">#14532D</color>
+    <color name="rec_on_primary">#000000</color>
+    <color name="rec_secondary">#2DD4BF</color>
+    <color name="rec_accent">#A3E635</color>
+
+    <color name="rec_success">#4ADE80</color>
+    <color name="rec_warning">#FBBF24</color>
+    <color name="rec_error">#F87171</color>
+    <color name="rec_info">#60A5FA</color>
+
+    <color name="rec_outline">#1E3322</color>
+    <color name="rec_divider">#1B2C21</color>
+    <color name="rec_overlay">#00000099</color>
+    <color name="rec_shadow">#80000000</color>
+    <color name="rec_glow">#5522C55E</color>
+
+    <color name="rec_shimmer_base">#1E3322</color>
+    <color name="rec_shimmer_highlight">#2D4F37</color>
+
+    <color name="rec_text_primary">#F0FDF4</color>
+    <color name="rec_text_secondary">#A7C4AE</color>
+    <color name="rec_text_tertiary">#5A7A62</color>
+
+    <!-- Legacy Compatibility Fallbacks -->
+    <color name="background_dark">#080E09</color>
+    <color name="surface_dark">#0F1A11</color>
+    <color name="accent_primary">#22C55E</color>
+    <color name="text_primary">#F0FDF4</color>
+    <color name="text_secondary">#A7C4AE</color>
+    <color name="border_color">#1E3322</color>
+</resources>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    
+    <!-- Page Title -->
+    <title>ReCircle — Smart Waste Recycling Platform</title>
+
+    <!-- Meta Information & SEO -->
+    <meta name="description" content="ReCircle is a modern smart waste management and recycling platform that connects users with verified recycling factories, enabling eco-friendly waste disposal, live pickup tracking, rewards, and sustainable environmental impact." />
+    <meta name="keywords" content="ReCircle, Waste Management, Recycling, Circular Economy, Waste Pickup, Green Technology, Eco Friendly, Smart Recycling, Environmental Platform, Waste Collection, Recycling Factory, Sustainability" />
+    <meta name="author" content="ReCircle Inc." />
+    <meta name="application-name" content="ReCircle" />
+    <meta name="robots" content="index, follow" />
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+
+    <!-- Color Scheme & Theme Colors -->
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#10B981" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18181B" />
+
+    <!-- Mobile & PWA Support -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ReCircle" />
+
+    <!-- Microsoft Tile & Navigation Support -->
+    <meta name="msapplication-TileColor" content="#18181B" />
+    <meta name="msapplication-navbutton-color" content="#10B981" />
+
+    <!-- Open Graph / Facebook / LinkedIn / Discord -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ReCircle" />
+    <meta property="og:title" content="ReCircle — Smart Waste Recycling Platform" />
+    <meta property="og:description" content="ReCircle is a modern smart waste management and recycling platform connecting users with verified recycling factories." />
+    <meta property="og:image" content="/favicon.svg" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ReCircle — Smart Waste Recycling Platform" />
+    <meta name="twitter:description" content="ReCircle connects waste sellers directly with licensed processing factories. Earn rewards while keeping our planet clean." />
+    <meta name="twitter:image" content="/favicon.svg" />
+
+    <!-- Favicon & PWA Web Manifest -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="mask-icon" href="/mask-icon.svg" color="#10B981" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Preconnect & Performance Optimizations for Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Global Ultra-Thin & Arrowless Scrollbar System -->
+    <style>
+      html, body, * {
+        scrollbar-width: thin !important;
+        scrollbar-color: rgba(16, 185, 129, 0.4) transparent !important;
+      }
+      *::-webkit-scrollbar {
+        width: 5px !important;
+        height: 5px !important;
+      }
+      *::-webkit-scrollbar-button,
+      *::-webkit-scrollbar-button:start,
+      *::-webkit-scrollbar-button:end,
+      *::-webkit-scrollbar-button:vertical:decrement,
+      *::-webkit-scrollbar-button:vertical:increment,
+      *::-webkit-scrollbar-button:horizontal:decrement,
+      *::-webkit-scrollbar-button:horizontal:increment,
+      *::-webkit-scrollbar-button:single-button,
+      *::-webkit-scrollbar-button:double-button {
+        display: none !important;
+        width: 0px !important;
+        height: 0px !important;
+        background: transparent !important;
+        border: none !important;
+      }
+      *::-webkit-scrollbar-track {
+        background: transparent !important;
+      }
+      *::-webkit-scrollbar-thumb {
+        background: rgba(16, 185, 129, 0.35) !important;
+        border-radius: 9999px !important;
+      }
+      *::-webkit-scrollbar-thumb:hover {
+        background: rgba(16, 185, 129, 0.75) !important;
+      }
+      *::-webkit-scrollbar-corner {
+        background: transparent !important;
+      }
+    </style>
+  </head>
+  <body class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased selection:bg-emerald-500 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/rec_bg_emerald_glow"
+    tools:context=".ui.auth.login.LoginFragment">
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="24dp"
+            android:paddingVertical="32dp">
+
+            <!-- Responsive Width Container Guideline -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideStart"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_begin="0dp" />
+
+            <!-- ReCircle Logo -->
+            <ImageView
+                android:id="@+id/imgLogo"
+                android:layout_width="88dp"
+                android:layout_height="88dp"
+                android:layout_marginTop="24dp"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/ic_logo"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Welcome Title -->
+            <TextView
+                android:id="@+id/txtWelcomeTitle"
+                style="@style/ReC.Typography.H1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Welcome Back"
+                android:textColor="@color/rec_text_primary"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/imgLogo" />
+
+            <!-- Welcome Subtitle -->
+            <TextView
+                android:id="@+id/txtWelcomeSubtitle"
+                style="@style/ReC.Typography.BodyMedium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Sign in to continue your recycling journey."
+                android:textColor="@color/rec_text_secondary"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/txtWelcomeTitle" />
+
+            <!-- Glass Authentication Card -->
+            <com.recircle.app.ui.components.ReCCard
+                android:id="@+id/cardLoginForm"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/txtWelcomeSubtitle"
+                app:layout_constraintWidth_max="450dp"
+                app:recCardCorner="24dp"
+                app:recCardGlow="true"
+                app:recVariant="glass">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- Email Input Field -->
+                    <com.recircle.app.ui.components.ReCTextField
+                        android:id="@+id/inputEmail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:recHint="alex@recircle.com"
+                        app:recIconStart="@drawable/ic_mail"
+                        app:recInputType="email"
+                        app:recTitle="Email Address" />
+
+                    <!-- Password Input Field -->
+                    <com.recircle.app.ui.components.ReCTextField
+                        android:id="@+id/inputPassword"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        app:recHint="••••••••"
+                        app:recIconStart="@drawable/ic_password"
+                        app:recInputType="password"
+                        app:recPasswordToggle="true"
+                        app:recTitle="Password" />
+
+                    <!-- Remember Me & Forgot Password Row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <com.recircle.app.ui.components.ReCToggle
+                            android:id="@+id/toggleRemember"
+                            android:layout_width="52dp"
+                            android:layout_height="28dp"
+                            app:recChecked="true" />
+
+                        <TextView
+                            style="@style/ReC.Typography.BodySmall"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_weight="1"
+                            android:text="Remember Me"
+                            android:textColor="@color/rec_text_secondary" />
+
+                        <TextView
+                            android:id="@+id/txtForgotPassword"
+                            style="@style/ReC.Typography.Button"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Forgot Password?"
+                            android:textColor="@color/rec_primary" />
+                    </LinearLayout>
+
+                    <!-- Login Button -->
+                    <com.recircle.app.ui.components.ReCButton
+                        android:id="@+id/btnLogin"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="24dp"
+                        app:recIconEnd="@drawable/ic_forward"
+                        app:recText="Sign In"
+                        app:recVariant="filled" />
+
+                </LinearLayout>
+            </com.recircle.app.ui.components.ReCCard>
+
+            <!-- Register CTA Footer -->
+            <LinearLayout
+                android:id="@+id/layoutRegisterCta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:gravity="center"
+                android:orientation="horizontal"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/cardLoginForm"
+                app:layout_constraintVertical_bias="0.5">
+
+                <TextView
+                    style="@style/ReC.Typography.BodyMedium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Don't have an account? "
+                    android:textColor="@color/rec_text_secondary" />
+
+                <TextView
+                    android:id="@+id/txtRegister"
+                    style="@style/ReC.Typography.Button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Create Account"
+                    android:textColor="@color/rec_primary" />
+            </LinearLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

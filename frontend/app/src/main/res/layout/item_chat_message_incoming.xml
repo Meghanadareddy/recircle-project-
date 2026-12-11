@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="start"
+    android:orientation="horizontal"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="4dp">
+
+    <com.recircle.app.ui.components.ReCCard
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:recCardCorner="16dp"
+        app:recVariant="glass">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/txtIncomingMessageText"
+                style="@style/ReC.Typography.BodyMedium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxWidth="260dp"
+                android:text="Hello, driver is on the way to your pickup site."
+                android:textColor="@color/rec_text_primary" />
+
+            <TextView
+                android:id="@+id/txtIncomingMessageTime"
+                style="@style/ReC.Typography.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginTop="4dp"
+                android:text="09:15 AM"
+                android:textColor="@color/rec_text_tertiary" />
+        </LinearLayout>
+    </com.recircle.app.ui.components.ReCCard>
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_weight="1" />
+
+</LinearLayout>

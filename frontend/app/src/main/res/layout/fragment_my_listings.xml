@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/rec_bg_emerald_glow"
+    tools:context=".ui.listings.MyListingsFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Pinned Glass Toolbar -->
+        <com.recircle.app.ui.components.ReCToolbar
+            android:id="@+id/toolbarListings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:recShowNavigation="false"
+            app:recSubtitle="Manage all recycling submissions"
+            app:recTitle="My Listings" />
+
+        <!-- Swipe / Pull to Refresh Container -->
+        <com.recircle.app.ui.components.ReCPullRefreshLayout
+            android:id="@+id/pullRefreshListings"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.core.widget.NestedScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:fillViewport="true"
+                android:paddingBottom="120dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="20dp">
+
+                    <!-- Welcome Workspace Header -->
+                    <TextView
+                        style="@style/ReC.Typography.H1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="My Waste Listings"
+                        android:textColor="@color/rec_text_primary" />
+
+                    <TextView
+                        style="@style/ReC.Typography.BodyMedium"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="16dp"
+                        android:text="Track submissions, pickup requests, and eco credits."
+                        android:textColor="@color/rec_text_secondary" />
+
+                    <!-- Horizontal Statistics Metrics Carousel -->
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvHorizontalStats"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:clipToPadding="false"
+                        android:nestedScrollingEnabled="false"
+                        android:orientation="horizontal" />
+
+                    <!-- Live Filter Chips Carousel -->
+                    <HorizontalScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:clipToPadding="false"
+                        android:scrollbars="none">
+
+                        <LinearLayout
+                            android:id="@+id/layoutFilterChips"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal" />
+                    </HorizontalScrollView>
+
+                    <!-- Real-time Search Input Bar -->
+                    <com.recircle.app.ui.components.ReCTextField
+                        android:id="@+id/inputSearchListings"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        app:recHint="Search waste type, location, status..."
+                        app:recPrefixIcon="@drawable/ic_search"
+                        app:recVariant="glass" />
+
+                    <!-- Shimmer Loading State -->
+                    <com.recircle.app.ui.components.ReCShimmer
+                        android:id="@+id/shimmerListings"
+                        android:layout_width="match_parent"
+                        android:layout_height="300dp"
+                        android:visibility="gone" />
+
+                    <!-- Main Waste Listings RecyclerView -->
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvMyListings"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false" />
+
+                    <!-- Empty State View -->
+                    <com.recircle.app.ui.components.ReCEmptyState
+                        android:id="@+id/emptyStateListings"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:visibility="gone"
+                        app:recActionText="Create Listing"
+                        app:recEmptyBody="You haven't created any waste recycling listings yet."
+                        app:recEmptyIcon="@drawable/ic_empty_waste"
+                        app:recEmptyTitle="No Listings Found"
+                        app:recShowButton="true" />
+                </LinearLayout>
+
+            </androidx.core.widget.NestedScrollView>
+        </com.recircle.app.ui.components.ReCPullRefreshLayout>
+    </LinearLayout>
+
+    <!-- Floating Action Button (Glass Circle Emerald Glow) -->
+    <com.recircle.app.ui.components.ReCFloatingButton
+        android:id="@+id/fabCreateListing"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="100dp"
+        app:recIconStart="@drawable/ic_add"
+        app:recText="Create Listing" />
+
+</FrameLayout>

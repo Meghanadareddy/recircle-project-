@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.recircle.app.ui.components.ReCCard xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    app:recCardCorner="16dp"
+    app:recVariant="glass">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <!-- Type Icon Indicator -->
+        <ImageView
+            android:id="@+id/imgTxIcon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/rec_emerald_glass_circle"
+            android:padding="10dp"
+            android:src="@drawable/ic_wallet"
+            app:tint="@color/rec_primary" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/txtTxTitle"
+                style="@style/ReC.Typography.H3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pickup Reward Credit"
+                android:textColor="@color/rec_text_primary" />
+
+            <TextView
+                android:id="@+id/txtTxDate"
+                style="@style/ReC.Typography.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="2026-08-06 • Pickup #12"
+                android:textColor="@color/rec_text_tertiary" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/txtTxAmount"
+                style="@style/ReC.Typography.H2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="+₹50.00"
+                android:textColor="@color/rec_primary" />
+
+            <TextView
+                android:id="@+id/txtTxPoints"
+                style="@style/ReC.Typography.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="+100 pts"
+                android:textColor="@color/rec_text_secondary" />
+        </LinearLayout>
+
+    </LinearLayout>
+</com.recircle.app.ui.components.ReCCard>

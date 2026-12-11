@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Mathematically centered logo: pivot (50,50) translated +4,+4 to (54,54) -->
+    <group
+        android:pivotX="50"
+        android:pivotY="50"
+        android:scaleX="0.60"
+        android:scaleY="0.60"
+        android:translateX="4"
+        android:translateY="4">
+
+        <!-- Outer Flow Track Circle -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M 50 6 A 44 44 0 1 0 50 94 A 44 44 0 1 0 50 6 Z"
+            android:strokeColor="@color/rec_primary"
+            android:strokeAlpha="0.25"
+            android:strokeWidth="2" />
+
+        <!-- 3 Symmetrical Recycle Arrows -->
+        <path
+            android:fillColor="@color/rec_primary"
+            android:pathData="M 50 15 C 69.3 15 85 30.7 85 50 C 85 54.2 84.2 58.2 82.8 62 L 89 65 L 74 76 L 71 58 L 76.8 61 C 78.2 57.6 79 53.9 79 50 C 79 34 66 21 50 21 C 47.4 21 44.9 21.3 42.5 22 L 40.5 15.5 C 43.5 15.2 46.7 15 50 15 Z" />
+
+        <group
+            android:pivotX="50"
+            android:pivotY="50"
+            android:rotation="120">
+            <path
+                android:fillColor="@color/rec_primary"
+                android:pathData="M 50 15 C 69.3 15 85 30.7 85 50 C 85 54.2 84.2 58.2 82.8 62 L 89 65 L 74 76 L 71 58 L 76.8 61 C 78.2 57.6 79 53.9 79 50 C 79 34 66 21 50 21 C 47.4 21 44.9 21.3 42.5 22 L 40.5 15.5 C 43.5 15.2 46.7 15 50 15 Z" />
+        </group>
+
+        <group
+            android:pivotX="50"
+            android:pivotY="50"
+            android:rotation="240">
+            <path
+                android:fillColor="@color/rec_primary"
+                android:pathData="M 50 15 C 69.3 15 85 30.7 85 50 C 85 54.2 84.2 58.2 82.8 62 L 89 65 L 74 76 L 71 58 L 76.8 61 C 78.2 57.6 79 53.9 79 50 C 79 34 66 21 50 21 C 47.4 21 44.9 21.3 42.5 22 L 40.5 15.5 C 43.5 15.2 46.7 15 50 15 Z" />
+        </group>
+
+        <!-- Central Eco Core Node -->
+        <path
+            android:fillAlpha="0.10"
+            android:fillColor="@color/rec_primary"
+            android:pathData="M 50 36 A 14 14 0 1 0 50 64 A 14 14 0 1 0 50 36 Z" />
+
+        <path
+            android:fillColor="@color/rec_primary"
+            android:pathData="M 50 45 A 5 5 0 1 0 50 55 A 5 5 0 1 0 50 45 Z" />
+
+    </group>
+</vector>

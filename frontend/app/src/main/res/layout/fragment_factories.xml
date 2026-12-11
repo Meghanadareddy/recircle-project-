@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/rec_bg_emerald_glow"
+    android:orientation="vertical"
+    tools:context=".ui.factories.FactoriesFragment">
+
+    <!-- Top Toolbar -->
+    <com.recircle.app.ui.components.ReCToolbar
+        android:id="@+id/toolbarFactories"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:recShowNavigation="false"
+        app:recSubtitle="Verified recycling partner facilities"
+        app:recTitle="Factories" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvFactories"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="100dp"
+            android:visibility="gone" />
+
+        <com.recircle.app.ui.components.ReCEmptyState
+            android:id="@+id/emptyStateFactories"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            app:recActionText="Explore Nearby"
+            app:recEmptyBody="No verified recycling factories found in your current location area."
+            app:recEmptyIcon="@drawable/ic_empty_factory"
+            app:recEmptyTitle="No Partner Factories"
+            app:recShowButton="true" />
+    </FrameLayout>
+</LinearLayout>

@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/rec_bg_emerald_glow"
+    tools:context=".ui.factories.FactoryDetailFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Glass Toolbar (Pinned at Top) -->
+        <com.recircle.app.ui.components.ReCToolbar
+            android:id="@+id/toolbarFactoryDetail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:recShowNavigation="true"
+            app:recSubtitle="Verified Recycling Partner"
+            app:recTitle="Factory Details" />
+
+        <!-- Pull to Refresh Container -->
+        <com.recircle.app.ui.components.ReCPullRefreshLayout
+            android:id="@+id/pullRefreshFactoryDetail"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <androidx.core.widget.NestedScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:fillViewport="true"
+                android:paddingBottom="100dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                <!-- Shimmer Loading -->
+                <com.recircle.app.ui.components.ReCShimmer
+                    android:id="@+id/shimmerFactoryDetail"
+                    android:layout_width="match_parent"
+                    android:layout_height="400dp"
+                    android:layout_margin="20dp"
+                    android:visibility="gone" />
+
+                <!-- Error Empty State -->
+                <com.recircle.app.ui.components.ReCEmptyState
+                    android:id="@+id/emptyStateFactoryDetail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="20dp"
+                    android:visibility="gone"
+                    app:recActionText="Retry"
+                    app:recEmptyBody="Unable to load factory information."
+                    app:recEmptyTitle="Factory Unavailable"
+                    app:recShowButton="true" />
+
+                <!-- Main Content Container -->
+                <LinearLayout
+                    android:id="@+id/containerFactoryContent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="20dp"
+                    android:paddingTop="12dp">
+
+                    <!-- Hero Card -->
+                    <com.recircle.app.ui.components.ReCCard
+                        android:id="@+id/cardFactoryHero"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        app:recCardCorner="20dp"
+                        app:recVariant="glass">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:id="@+id/imgFactoryDetailLogo"
+                                    android:layout_width="64dp"
+                                    android:layout_height="64dp"
+                                    android:layout_marginEnd="16dp"
+                                    android:background="@drawable/rec_bottom_navigation_glass"
+                                    android:scaleType="centerCrop"
+                                    android:src="@drawable/ic_factory" />
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <LinearLayout
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:gravity="center_vertical"
+                                        android:orientation="horizontal">
+
+                                        <TextView
+                                            android:id="@+id/txtFactoryDetailName"
+                                            style="@style/ReC.Typography.H2"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:ellipsize="end"
+                                            android:maxLines="1"
+                                            android:text="Green Tech Processing"
+                                            android:textColor="@color/rec_text_primary" />
+
+                                        <ImageView
+                                            android:id="@+id/imgVerifiedCheckDetail"
+                                            android:layout_width="18dp"
+                                            android:layout_height="18dp"
+                                            android:layout_marginStart="6dp"
+                                            android:src="@drawable/ic_check"
+                                            app:tint="@color/rec_primary" />
+                                    </LinearLayout>
+
+                                    <TextView
+                                        android:id="@+id/txtFactoryDetailRating"
+                                        style="@style/ReC.Typography.BodyMedium"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="4dp"
+                                        android:text="★ 4.9 (128 Reviews)"
+                                        android:textColor="@color/rec_text_secondary" />
+                                </LinearLayout>
+
+                                <com.recircle.app.ui.components.ReCBadge
+                                    android:id="@+id/badgeFactoryDetailVerified"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    app:recText="Verified" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </com.recircle.app.ui.components.ReCCard>
+
+                    <!-- Factory Overview Card -->
+                    <com.recircle.app.ui.components.ReCCard
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        app:recCardCorner="18dp"
+                        app:recVariant="glass">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/ReC.Typography.H3"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Facility Information"
+                                android:textColor="@color/rec_text_primary" />
+
+                            <TextView
+                                android:id="@+id/txtFactoryDescription"
+                                style="@style/ReC.Typography.BodyMedium"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="State-of-the-art eco-friendly industrial recycling plant specializing in plastic, paper, and metal processing."
+                                android:textColor="@color/rec_text_secondary" />
+
+                            <TextView
+                                android:id="@+id/txtFactoryAddressDetail"
+                                style="@style/ReC.Typography.Caption"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp"
+                                android:text="📍 Plot 42, Industrial Area Phase 2, Bangalore"
+                                android:textColor="@color/rec_text_tertiary" />
+
+                            <TextView
+                                android:id="@+id/txtFactoryContactDetail"
+                                style="@style/ReC.Typography.Caption"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="📞 +91 98765 43210 • ✉️ contact@greentech.com"
+                                android:textColor="@color/rec_text_tertiary" />
+                        </LinearLayout>
+                    </com.recircle.app.ui.components.ReCCard>
+
+                    <!-- Accepted Categories Section -->
+                    <TextView
+                        style="@style/ReC.Typography.H3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:text="Accepted Materials"
+                        android:textColor="@color/rec_text_primary" />
+
+                    <HorizontalScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:clipToPadding="false"
+                        android:scrollbars="none">
+
+                        <LinearLayout
+                            android:id="@+id/layoutFactoryCategories"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal" />
+                    </HorizontalScrollView>
+
+                    <!-- Factory Location Map (ReCMapView Pro) -->
+                    <TextView
+                        style="@style/ReC.Typography.H3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:text="Facility Location"
+                        android:textColor="@color/rec_text_primary" />
+
+                    <com.recircle.app.ui.components.ReCMapView
+                        android:id="@+id/recMapViewFactoryDetail"
+                        android:layout_width="match_parent"
+                        android:layout_height="240dp"
+                        android:layout_marginBottom="20dp" />
+
+                    <!-- Reviews Header & List -->
+                    <TextView
+                        style="@style/ReC.Typography.H3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:text="Customer Reviews"
+                        android:textColor="@color/rec_text_primary" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvFactoryReviews"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false" />
+
+                    <com.recircle.app.ui.components.ReCEmptyState
+                        android:id="@+id/emptyStateReviews"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="12dp"
+                        android:visibility="gone"
+                        app:recEmptyBody="No reviews available for this recycling facility."
+                        app:recEmptyIcon="@drawable/ic_empty_history"
+                        app:recEmptyTitle="No Reviews Yet"
+                        app:recShowButton="false" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </com.recircle.app.ui.components.ReCPullRefreshLayout>
+
+    </LinearLayout>
+
+    <!-- Sticky Bottom Action Bar -->
+    <com.recircle.app.ui.components.ReCCard
+        android:id="@+id/bottomActionBarFactoryDetail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_margin="16dp"
+        app:recCardCorner="20dp"
+        app:recVariant="glass">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.recircle.app.ui.components.ReCButton
+                android:id="@+id/btnFactoryCall"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                app:recIconStart="@drawable/ic_phone"
+                app:recText="Call Partner"
+                app:recVariant="glass" />
+
+            <com.recircle.app.ui.components.ReCButton
+                android:id="@+id/btnFactoryNavigateDetail"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                app:recIconStart="@drawable/ic_truck"
+                app:recText="Navigate"
+                app:recVariant="filled" />
+        </LinearLayout>
+    </com.recircle.app.ui.components.ReCCard>
+
+</FrameLayout>

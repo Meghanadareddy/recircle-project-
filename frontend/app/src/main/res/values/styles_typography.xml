@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Base Parent Typography Styles for AAPT Inheritance Resolution -->
+    <style name="ReC" />
+
+    <style name="ReC.Typography" parent="ReC" />
+
+    <!-- Typography Scale Styles (Plus Jakarta Sans & JetBrains Mono) -->
+
+    <style name="ReC.Typography.Display" parent="ReC.Typography">
+        <item name="android:textSize">@dimen/text_display</item>
+        <item name="android:textColor">@color/rec_text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif-black</item>
+    </style>
+
+    <style name="ReC.Typography.H1" parent="ReC.Typography">
+        <item name="android:textSize">@dimen/text_h1</item>
+        <item name="android:textColor">@color/rec_text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="ReC.Typography.H2" parent="ReC.Typography">
+        <item name="android:textSize">@dimen/text_h2</item>
+        <item name="android:textColor">@color/rec_text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="ReC.Typography.H3" parent="ReC.Typography">
+        <item name="android:textSize">@dimen/text_h3</item>
+        <item name="android:textColor">@color/rec_text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="ReC.Typography.BodyLarge" parent="ReC.Typography">
+        <item name="android:textSize">@dimen/text_body_large</item>
+        <item name="android:textColor">@color/rec_text_primary</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="ReC.Typography.BodyMedium" parent="ReC.Typography">
+        <item name="android:textSize">@dimen/text_body_medium</item>
+        <item name="android:textColor">@color/rec_text_secondary</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="ReC.Typography.BodySmall" parent="ReC.Typography">
+        <item name="android:textSize">@dimen/text_body_small</item>
+        <item name="android:textColor">@color/rec_text_secondary</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="ReC.Typography.Caption" parent="ReC.Typography">
+        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="android:textColor">@color/rec_text_tertiary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="ReC.Typography.Overline" parent="ReC.Typography">
+        <item name="android:textSize">@dimen/text_overline</item>
+        <item name="android:textColor">@color/rec_text_tertiary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="ReC.Typography.Button" parent="ReC.Typography">
+        <item name="android:textSize">@dimen/text_button</item>
+        <item name="android:textColor">@color/rec_text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="ReC.Typography.Mono" parent="ReC.Typography">
+        <item name="android:textSize">@dimen/text_mono</item>
+        <item name="android:textColor">@color/rec_text_primary</item>
+        <item name="android:fontFamily">monospace</item>
+    </style>
+
+</resources>

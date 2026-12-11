@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/rec_bg_emerald_glow"
+    tools:context=".ui.tracking.LiveTrackingFragment">
+
+    <!-- Full Screen MapLibre Vector Map Engine -->
+    <com.recircle.app.ui.components.ReCMapView
+        android:id="@+id/recMapViewLiveTracking"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Top Floating Toolbar -->
+    <com.recircle.app.ui.components.ReCToolbar
+        android:id="@+id/toolbarLiveTracking"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        app:recShowNavigation="true"
+        app:recSubtitle="Real-Time Pickup Navigation"
+        app:recTitle="Live Tracking" />
+
+    <!-- Top Floating ETA & Distance Glass Pill Card -->
+    <com.recircle.app.ui.components.ReCCard
+        android:id="@+id/cardLiveEta"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="70dp"
+        app:recCardCorner="24dp"
+        app:recVariant="glass">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="8dp">
+
+            <TextView
+                android:id="@+id/txtLiveEtaMinutes"
+                style="@style/ReC.Typography.H2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="12dp"
+                android:text="8 min"
+                android:textColor="@color/rec_primary" />
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="12dp"
+                android:background="@color/rec_outline" />
+
+            <TextView
+                android:id="@+id/txtLiveDistanceKm"
+                style="@style/ReC.Typography.BodyMedium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="3.4 km away"
+                android:textColor="@color/rec_text_primary" />
+        </LinearLayout>
+    </com.recircle.app.ui.components.ReCCard>
+
+    <!-- Floating Follow Driver Button -->
+    <com.recircle.app.ui.components.ReCButton
+        android:id="@+id/btnFollowDriver"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="210dp"
+        app:recIconStart="@drawable/ic_truck"
+        app:recText="Follow Driver"
+        app:recVariant="filled" />
+
+    <!-- Bottom Floating Driver & Logistics Information Card -->
+    <com.recircle.app.ui.components.ReCCard
+        android:id="@+id/cardLiveDriver"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_margin="16dp"
+        app:recCardCorner="20dp"
+        app:recVariant="glass">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Driver Header Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/imgLiveDriverAvatar"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="12dp"
+                    android:background="@drawable/rec_bottom_navigation_glass"
+                    android:src="@drawable/ic_profile"
+                    app:tint="@color/rec_primary" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/txtLiveDriverName"
+                        style="@style/ReC.Typography.H3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Rahul Kumar"
+                        android:textColor="@color/rec_text_primary" />
+
+                    <TextView
+                        android:id="@+id/txtLiveVehicleInfo"
+                        style="@style/ReC.Typography.Caption"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="★ 4.9 • Vehicle: TS-09-AB-4587"
+                        android:textColor="@color/rec_text_secondary" />
+                </LinearLayout>
+
+                <com.recircle.app.ui.components.ReCButton
+                    android:id="@+id/btnLiveCallDriver"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:recIconStart="@drawable/ic_phone"
+                    app:recText="Call"
+                    app:recVariant="glass" />
+            </LinearLayout>
+
+            <!-- Pickup Location Info -->
+            <TextView
+                android:id="@+id/txtLivePickupAddress"
+                style="@style/ReC.Typography.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="📍 Pickup Site: Plot 42, Industrial Area, Bangalore"
+                android:textColor="@color/rec_text_tertiary" />
+
+            <!-- Progress Timeline Indicator -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="6dp"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <View
+                    android:id="@+id/stepLiveCreated"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="3dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/rec_progress_indicator_active" />
+
+                <View
+                    android:id="@+id/stepLiveAccepted"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="3dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/rec_progress_indicator_active" />
+
+                <View
+                    android:id="@+id/stepLiveScheduled"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="3dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/rec_progress_indicator_active" />
+
+                <View
+                    android:id="@+id/stepLiveInTransit"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="3dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/rec_progress_indicator_active" />
+
+                <View
+                    android:id="@+id/stepLiveCompleted"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/rec_progress_indicator_inactive" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </com.recircle.app.ui.components.ReCCard>
+
+    <!-- Shimmer Loading -->
+    <com.recircle.app.ui.components.ReCShimmer
+        android:id="@+id/shimmerLiveTracking"
+        android:layout_width="match_parent"
+        android:layout_height="300dp"
+        android:layout_gravity="center"
+        android:layout_margin="20dp"
+        android:visibility="gone" />
+
+    <!-- Error Empty State -->
+    <com.recircle.app.ui.components.ReCEmptyState
+        android:id="@+id/emptyStateLiveTracking"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_margin="20dp"
+        android:visibility="gone"
+        app:recActionText="Go Back"
+        app:recEmptyBody="Live tracking is not available for this pickup request."
+        app:recEmptyTitle="Tracking Unavailable"
+        app:recShowButton="true" />
+
+</FrameLayout>

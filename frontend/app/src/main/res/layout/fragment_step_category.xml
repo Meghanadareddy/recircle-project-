@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:paddingHorizontal="20dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Step Title Header -->
+        <TextView
+            style="@style/ReC.Typography.H1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Choose Waste Category"
+            android:textColor="@color/rec_text_primary" />
+
+        <TextView
+            style="@style/ReC.Typography.BodyMedium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="16dp"
+            android:text="Select the type of recyclable material you wish to upload."
+            android:textColor="@color/rec_text_secondary" />
+
+        <!-- Search Bar -->
+        <com.recircle.app.ui.components.ReCTextField
+            android:id="@+id/inputCategorySearch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:recHint="Search categories (Paper, Plastic, E-Waste...)"
+            app:recPrefixIcon="@drawable/ic_search"
+            app:recVariant="glass" />
+
+        <!-- Content Card Glass Container -->
+        <com.recircle.app.ui.components.ReCCard
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:recCardCorner="18dp"
+            app:recVariant="glass">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="280dp">
+
+                <com.recircle.app.ui.components.ReCShimmer
+                    android:id="@+id/shimmerCategory"
+                    android:layout_width="match_parent"
+                    android:layout_height="240dp"
+                    android:visibility="gone" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvStepCategories"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clipToPadding="false"
+                    android:nestedScrollingEnabled="false" />
+
+                <com.recircle.app.ui.components.ReCEmptyState
+                    android:id="@+id/emptyCategoriesState"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    app:recActionText="Retry Loading"
+                    app:recEmptyBody="No active waste categories were returned from the server."
+                    app:recEmptyIcon="@drawable/ic_empty_waste"
+                    app:recEmptyTitle="No Categories Found"
+                    app:recShowButton="true"
+                    android:visibility="gone" />
+            </FrameLayout>
+        </com.recircle.app.ui.components.ReCCard>
+
+    </LinearLayout>
+</ScrollView>

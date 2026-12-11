@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.recircle.app.ui.components.ReCCard xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    app:recCardCorner="18dp"
+    app:recVariant="glass">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Top Row: Thumbnail + Title + Status Badge -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- Thumbnail Glass Image Container -->
+            <FrameLayout
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/rec_bottom_navigation_glass">
+
+                <ImageView
+                    android:id="@+id/imgListingThumbnail"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    tools:src="@drawable/ic_recycle" />
+
+                <ImageView
+                    android:id="@+id/imgFallbackIcon"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_recycle"
+                    app:tint="@color/rec_primary" />
+            </FrameLayout>
+
+            <!-- Title & Category Info -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/txtListingCategory"
+                    style="@style/ReC.Typography.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Paper &amp; Cardboard"
+                    android:textColor="@color/rec_primary" />
+
+                <TextView
+                    android:id="@+id/txtListingTitle"
+                    style="@style/ReC.Typography.H3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Old Newspaper bundle"
+                    android:textColor="@color/rec_text_primary" />
+
+                <TextView
+                    android:id="@+id/txtListingWeight"
+                    style="@style/ReC.Typography.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="15.0 kg"
+                    android:textColor="@color/rec_text_secondary" />
+            </LinearLayout>
+
+            <!-- Status Badge -->
+            <com.recircle.app.ui.components.ReCBadge
+                android:id="@+id/badgeStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:recText="Draft" />
+        </LinearLayout>
+
+        <!-- Location & Date Info -->
+        <TextView
+            android:id="@+id/txtListingAddress"
+            style="@style/ReC.Typography.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="123 Indiranagar, Bangalore"
+            android:textColor="@color/rec_text_tertiary" />
+
+        <!-- Status Progress Indicator Bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <View
+                android:id="@+id/stepCreated"
+                android:layout_width="0dp"
+                android:layout_height="4dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/rec_progress_indicator_active" />
+
+            <View
+                android:id="@+id/stepAccepted"
+                android:layout_width="0dp"
+                android:layout_height="4dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/rec_progress_indicator_inactive" />
+
+            <View
+                android:id="@+id/stepScheduled"
+                android:layout_width="0dp"
+                android:layout_height="4dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/rec_progress_indicator_inactive" />
+
+            <View
+                android:id="@+id/stepInTransit"
+                android:layout_width="0dp"
+                android:layout_height="4dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/rec_progress_indicator_inactive" />
+
+            <View
+                android:id="@+id/stepCompleted"
+                android:layout_width="0dp"
+                android:layout_height="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/rec_progress_indicator_inactive" />
+        </LinearLayout>
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="8dp"
+            android:background="@color/rec_outline" />
+
+        <!-- Bottom Action Bar -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.recircle.app.ui.components.ReCButton
+                    android:id="@+id/btnCardDetails"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    app:recIconStart="@drawable/ic_eye"
+                    app:recText="Details"
+                    app:recVariant="glass" />
+
+                <com.recircle.app.ui.components.ReCButton
+                    android:id="@+id/btnCardEdit"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    app:recIconStart="@drawable/ic_edit"
+                    app:recText="Edit"
+                    app:recVariant="glass" />
+
+                <com.recircle.app.ui.components.ReCButton
+                    android:id="@+id/btnCardTrack"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    app:recIconStart="@drawable/ic_truck"
+                    app:recText="Track"
+                    app:recVariant="glass" />
+
+                <com.recircle.app.ui.components.ReCButton
+                    android:id="@+id/btnCardDelete"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:recIconStart="@drawable/ic_close"
+                    app:recText="Delete"
+                    app:recVariant="outline" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+    </LinearLayout>
+</com.recircle.app.ui.components.ReCCard>

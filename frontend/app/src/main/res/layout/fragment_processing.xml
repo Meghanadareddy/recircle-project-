@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/rec_bg_emerald_glow"
+    tools:context=".ui.factories.ProcessingFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Glass Toolbar -->
+        <com.recircle.app.ui.components.ReCToolbar
+            android:id="@+id/processingToolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:recShowNavigation="true"
+            app:recSubtitle="Manage recycling operations"
+            app:recTitle="Waste Processing" />
+
+        <com.recircle.app.ui.components.ReCPullRefreshLayout
+            android:id="@+id/pullRefreshProcessing"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <!-- Loading Skeleton Shimmer -->
+                <com.recircle.app.ui.components.ReCShimmer
+                    android:id="@+id/shimmerProcessing"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone" />
+
+                <!-- Empty State -->
+                <com.recircle.app.ui.components.ReCEmptyState
+                    android:id="@+id/emptyStateProcessing"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:paddingHorizontal="32dp"
+                    android:visibility="gone"
+                    app:recEmptyBody="The requested processing record is currently unavailable."
+                    app:recEmptyIcon="@drawable/ic_truck"
+                    app:recEmptyTitle="Processing Record Not Found"
+                    app:recShowButton="false" />
+
+                <!-- Main Scrollable Content -->
+                <androidx.core.widget.NestedScrollView
+                    android:id="@+id/scrollProcessingContent"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="false">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="20dp"
+                        android:paddingTop="12dp"
+                        android:paddingBottom="160dp">
+
+                        <!-- 1. Hero Processing Overview Card -->
+                        <com.recircle.app.ui.components.ReCCard
+                            android:id="@+id/cardProcessingHero"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:recCardCorner="24dp"
+                            app:recPadding="18dp"
+                            app:recVariant="glass">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:id="@+id/txtProcessingIdTag"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:background="@drawable/rec_glass_card_bg"
+                                        android:fontFamily="sans-serif-bold"
+                                        android:paddingHorizontal="10dp"
+                                        android:paddingVertical="4dp"
+                                        android:textColor="@color/rec_primary"
+                                        android:textSize="12sp"
+                                        tools:text="#PRC-1024" />
+
+                                    <View
+                                        android:layout_width="0dp"
+                                        android:layout_height="0dp"
+                                        android:layout_weight="1" />
+
+                                    <com.recircle.app.ui.components.ReCBadge
+                                        android:id="@+id/badgeProcessingStatus"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        tools:text="Sorting" />
+                                </LinearLayout>
+
+                                <TextView
+                                    android:id="@+id/txtWasteCategoryTitle"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:fontFamily="sans-serif-black"
+                                    android:textColor="@color/rec_text_primary"
+                                    android:textSize="20sp"
+                                    tools:text="Heavy Copper Wires &amp; Cables" />
+
+                                <View
+                                    android:layout_width="match_parent"
+                                    android:layout_height="1dp"
+                                    android:layout_marginVertical="12dp"
+                                    android:background="@color/rec_outline" />
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal">
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif"
+                                            android:text="Received Weight"
+                                            android:textColor="@color/rec_text_tertiary"
+                                            android:textSize="11sp" />
+
+                                        <TextView
+                                            android:id="@+id/txtReceivedWeight"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif-bold"
+                                            android:textColor="@color/rec_primary"
+                                            android:textSize="16sp"
+                                            tools:text="350 kg" />
+                                    </LinearLayout>
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif"
+                                            android:text="Factory Center"
+                                            android:textColor="@color/rec_text_tertiary"
+                                            android:textSize="11sp" />
+
+                                        <TextView
+                                            android:id="@+id/txtFactoryName"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif-bold"
+                                            android:textColor="@color/rec_text_primary"
+                                            android:textSize="14sp"
+                                            tools:text="Apex Eco Processing" />
+                                    </LinearLayout>
+                                </LinearLayout>
+                            </LinearLayout>
+                        </com.recircle.app.ui.components.ReCCard>
+
+                        <!-- 2. Waste Details & Recycler Reference Card -->
+                        <com.recircle.app.ui.components.ReCCard
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            app:recCardCorner="20dp"
+                            app:recPadding="16dp"
+                            app:recVariant="glass">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif-bold"
+                                    android:text="Pickup &amp; Waste Information"
+                                    android:textColor="@color/rec_text_primary"
+                                    android:textSize="15sp" />
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="10dp"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <ImageView
+                                        android:layout_width="16dp"
+                                        android:layout_height="16dp"
+                                        android:src="@drawable/ic_location"
+                                        app:tint="@color/rec_primary" />
+
+                                    <TextView
+                                        android:id="@+id/txtPickupAddressDetails"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="8dp"
+                                        android:layout_weight="1"
+                                        android:fontFamily="sans-serif"
+                                        android:textColor="@color/rec_text_secondary"
+                                        android:textSize="13sp"
+                                        tools:text="Plot 45, Phase III Industrial Area, Hyderabad" />
+                                </LinearLayout>
+
+                                <TextView
+                                    android:id="@+id/txtWasteDescription"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:fontFamily="sans-serif"
+                                    android:textColor="@color/rec_text_tertiary"
+                                    android:textSize="12sp"
+                                    tools:text="Industrial grade copper wire scrap. Cleaned and batched for smelting." />
+                            </LinearLayout>
+                        </com.recircle.app.ui.components.ReCCard>
+
+                        <!-- 3. Processing Timeline Recycler -->
+                        <com.recircle.app.ui.components.ReCCard
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            app:recCardCorner="20dp"
+                            app:recPadding="16dp"
+                            app:recVariant="glass">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif-bold"
+                                    android:text="Processing Workflow Timeline"
+                                    android:textColor="@color/rec_text_primary"
+                                    android:textSize="15sp" />
+
+                                <androidx.recyclerview.widget.RecyclerView
+                                    android:id="@+id/rvProcessingTimeline"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:nestedScrollingEnabled="false" />
+                            </LinearLayout>
+                        </com.recircle.app.ui.components.ReCCard>
+
+                        <!-- 4. Processing Stage Update Form -->
+                        <com.recircle.app.ui.components.ReCCard
+                            android:id="@+id/cardUpdateStage"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            app:recCardCorner="20dp"
+                            app:recPadding="16dp"
+                            app:recVariant="glass">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif-bold"
+                                    android:text="Log New Processing Stage"
+                                    android:textColor="@color/rec_text_primary"
+                                    android:textSize="15sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:fontFamily="sans-serif"
+                                    android:text="Processing Stage"
+                                    android:textColor="@color/rec_text_tertiary"
+                                    android:textSize="12sp" />
+
+                                <!-- Custom ReCDropdown -->
+                                <com.recircle.app.ui.components.ReCDropdown
+                                    android:id="@+id/dropdownStage"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:fontFamily="sans-serif"
+                                    android:text="Stage Operator Notes"
+                                    android:textColor="@color/rec_text_tertiary"
+                                    android:textSize="12sp" />
+
+                                <com.recircle.app.ui.components.ReCTextField
+                                    android:id="@+id/inputStageNotes"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    app:recHint="Enter quality inspection or processing remarks..." />
+                            </LinearLayout>
+                        </com.recircle.app.ui.components.ReCCard>
+
+                        <!-- 5. Processing Evidence Upload Card -->
+                        <com.recircle.app.ui.components.ReCCard
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            app:recCardCorner="20dp"
+                            app:recPadding="16dp"
+                            app:recVariant="glass">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif-bold"
+                                    android:text="Processing Evidence Photos"
+                                    android:textColor="@color/rec_text_primary"
+                                    android:textSize="15sp" />
+
+                                <com.recircle.app.ui.components.ReCImageGrid
+                                    android:id="@+id/gridEvidencePhotos"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    app:recGridColumns="3"
+                                    app:recMaxFiles="6" />
+                            </LinearLayout>
+                        </com.recircle.app.ui.components.ReCCard>
+
+                    </LinearLayout>
+                </androidx.core.widget.NestedScrollView>
+
+            </FrameLayout>
+        </com.recircle.app.ui.components.ReCPullRefreshLayout>
+
+    </LinearLayout>
+
+    <!-- Bottom Floating Action Panel -->
+    <LinearLayout
+        android:id="@+id/layoutBottomActionPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@drawable/rec_glass_card_bg"
+        android:orientation="horizontal"
+        android:padding="16dp">
+
+        <com.recircle.app.ui.components.ReCButton
+            android:id="@+id/btnMarkCompleted"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            app:recText="Complete"
+            app:recVariant="outline" />
+
+        <com.recircle.app.ui.components.ReCButton
+            android:id="@+id/btnSaveProgress"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1.2"
+            app:recText="Save Progress"
+            app:recVariant="filled" />
+    </LinearLayout>
+
+</FrameLayout>

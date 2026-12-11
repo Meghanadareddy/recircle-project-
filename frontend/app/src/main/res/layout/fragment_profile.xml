@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/rec_bg_emerald_glow"
+    tools:context=".ui.profile.ProfileFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- 1. ReC Toolbar -->
+        <com.recircle.app.ui.components.ReCToolbar
+            android:id="@+id/toolbarProfile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:recShowNavigation="true"
+            app:recSubtitle="Manage your account, rewards, and preferences"
+            app:recTitle="Profile" />
+
+        <!-- Shimmer Loading -->
+        <com.recircle.app.ui.components.ReCShimmer
+            android:id="@+id/shimmerProfile"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <!-- Empty State -->
+        <com.recircle.app.ui.components.ReCEmptyState
+            android:id="@+id/emptyStateProfile"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            app:recEmptyBody="Please check your internet connection and try again."
+            app:recEmptyIcon="@drawable/ic_user"
+            app:recEmptyTitle="Unable to Load Profile" />
+
+        <!-- Pull To Refresh Content -->
+        <com.recircle.app.ui.components.ReCPullRefreshLayout
+            android:id="@+id/pullRefreshProfile"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/containerProfileContent"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- 2. Hero Profile Glass Card -->
+                    <com.recircle.app.ui.components.ReCCard
+                        android:id="@+id/cardProfileHero"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        app:recCardCorner="24dp"
+                        app:recVariant="glass">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical">
+
+                            <!-- Avatar with Emerald Border -->
+                            <FrameLayout
+                                android:layout_width="88dp"
+                                android:layout_height="88dp"
+                                android:background="@drawable/rec_emerald_glass_circle"
+                                android:padding="3dp">
+
+                                <ImageView
+                                    android:id="@+id/imgProfileAvatar"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:scaleType="centerCrop"
+                                    android:src="@drawable/ic_user"
+                                    app:tint="@color/rec_primary" />
+                            </FrameLayout>
+
+                            <!-- Name & Verified Check -->
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/txtProfileName"
+                                    style="@style/ReC.Typography.H2"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="ReCircle User"
+                                    android:textColor="@color/rec_text_primary" />
+
+                                <ImageView
+                                    android:id="@+id/imgVerifiedBadge"
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:layout_marginStart="6dp"
+                                    android:src="@drawable/ic_verified_badge"
+                                    android:visibility="gone" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/txtProfileEmail"
+                                style="@style/ReC.Typography.BodyMedium"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="user@recircle.app"
+                                android:textColor="@color/rec_text_secondary" />
+
+                            <com.recircle.app.ui.components.ReCBadge
+                                android:id="@+id/badgeProfileRole"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                app:recText="Recycler" />
+                        </LinearLayout>
+                    </com.recircle.app.ui.components.ReCCard>
+
+                    <!-- 3. Sustainability & Achievement Impact Card -->
+                    <com.recircle.app.ui.components.ReCCard
+                        android:id="@+id/cardProfileImpact"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        app:recCardCorner="20dp"
+                        app:recVariant="glass">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/ReC.Typography.Caption"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="SUSTAINABILITY &amp; REWARDS IMPACT"
+                                android:textColor="@color/rec_text_tertiary" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp"
+                                android:baselineAligned="false"
+                                android:orientation="horizontal">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        style="@style/ReC.Typography.Caption"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="Wallet Cash"
+                                        android:textColor="@color/rec_text_tertiary" />
+
+                                    <TextView
+                                        android:id="@+id/txtProfileWalletBalance"
+                                        style="@style/ReC.Typography.H2"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="₹0.00"
+                                        android:textColor="@color/rec_primary" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        style="@style/ReC.Typography.Caption"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="Reward Points"
+                                        android:textColor="@color/rec_text_tertiary" />
+
+                                    <TextView
+                                        android:id="@+id/txtProfileRewardPoints"
+                                        style="@style/ReC.Typography.H2"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="0 pts"
+                                        android:textColor="@color/rec_text_primary" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        style="@style/ReC.Typography.Caption"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="Completed Pickups"
+                                        android:textColor="@color/rec_text_tertiary" />
+
+                                    <TextView
+                                        android:id="@+id/txtProfilePickupsCount"
+                                        style="@style/ReC.Typography.H2"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="0"
+                                        android:textColor="@color/rec_text_primary" />
+                                </LinearLayout>
+                            </LinearLayout>
+                        </LinearLayout>
+                    </com.recircle.app.ui.components.ReCCard>
+
+                    <!-- 4. Account Information Card -->
+                    <com.recircle.app.ui.components.ReCCard
+                        android:id="@+id/cardAccountInfo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        app:recCardCorner="20dp"
+                        app:recVariant="glass">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/ReC.Typography.Caption"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="ACCOUNT DETAILS"
+                                android:textColor="@color/rec_text_tertiary" />
+
+                            <TextView
+                                android:id="@+id/txtInfoName"
+                                style="@style/ReC.Typography.BodyMedium"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="Name: --"
+                                android:textColor="@color/rec_text_primary" />
+
+                            <TextView
+                                android:id="@+id/txtInfoPhone"
+                                style="@style/ReC.Typography.BodyMedium"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="Phone: --"
+                                android:textColor="@color/rec_text_secondary" />
+
+                            <TextView
+                                android:id="@+id/txtInfoAddress"
+                                style="@style/ReC.Typography.BodyMedium"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="Address: Saved location"
+                                android:textColor="@color/rec_text_secondary" />
+                        </LinearLayout>
+                    </com.recircle.app.ui.components.ReCCard>
+
+                    <!-- 5. Quick Actions Group -->
+                    <TextView
+                        style="@style/ReC.Typography.H3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:text="Quick Actions"
+                        android:textColor="@color/rec_text_primary" />
+
+                    <com.recircle.app.ui.components.ReCCard
+                        android:id="@+id/cardQuickActions"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        app:recCardCorner="20dp"
+                        app:recVariant="glass">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <!-- Wallet Row -->
+                            <LinearLayout
+                                android:id="@+id/rowActionWallet"
+                                android:layout_width="match_parent"
+                                android:layout_height="48dp"
+                                android:background="?attr/selectableItemBackground"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:src="@drawable/ic_wallet"
+                                    app:tint="@color/rec_primary" />
+
+                                <TextView
+                                    style="@style/ReC.Typography.BodyMedium"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="12dp"
+                                    android:layout_weight="1"
+                                    android:text="Wallet &amp; Earnings"
+                                    android:textColor="@color/rec_text_primary" />
+                            </LinearLayout>
+
+                            <!-- Transaction History Row -->
+                            <LinearLayout
+                                android:id="@+id/rowActionTransactions"
+                                android:layout_width="match_parent"
+                                android:layout_height="48dp"
+                                android:background="?attr/selectableItemBackground"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:src="@drawable/ic_clock"
+                                    app:tint="@color/rec_primary" />
+
+                                <TextView
+                                    style="@style/ReC.Typography.BodyMedium"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="12dp"
+                                    android:layout_weight="1"
+                                    android:text="Transaction History"
+                                    android:textColor="@color/rec_text_primary" />
+                            </LinearLayout>
+
+                            <!-- Notifications Row -->
+                            <LinearLayout
+                                android:id="@+id/rowActionNotifications"
+                                android:layout_width="match_parent"
+                                android:layout_height="48dp"
+                                android:background="?attr/selectableItemBackground"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:src="@drawable/ic_bell"
+                                    app:tint="@color/rec_primary" />
+
+                                <TextView
+                                    style="@style/ReC.Typography.BodyMedium"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="12dp"
+                                    android:layout_weight="1"
+                                    android:text="Notification Center"
+                                    android:textColor="@color/rec_text_primary" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </com.recircle.app.ui.components.ReCCard>
+
+                    <!-- 6. Logout Button -->
+                    <com.recircle.app.ui.components.ReCButton
+                        android:id="@+id/btnProfileLogout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="24dp"
+                        app:recText="Logout from ReCircle"
+                        app:recVariant="error" />
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+        </com.recircle.app.ui.components.ReCPullRefreshLayout>
+    </LinearLayout>
+
+    <!-- 7. Floating Apple-Style Profile Detail Bottom Sheet Card -->
+    <com.recircle.app.ui.components.ReCCard
+        android:id="@+id/cardProfileBottomSheet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_margin="16dp"
+        android:visibility="gone"
+        app:recCardCorner="24dp"
+        app:recVariant="glass">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Header Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/txtSheetProfileTitle"
+                    style="@style/ReC.Typography.H2"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Account Overview"
+                    android:textColor="@color/rec_text_primary" />
+
+                <ImageButton
+                    android:id="@+id/btnSheetProfileClose"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Close"
+                    android:src="@drawable/ic_close"
+                    app:tint="@color/rec_text_tertiary" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtSheetProfileId"
+                style="@style/ReC.Typography.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="User ID: #0"
+                android:textColor="@color/rec_text_tertiary" />
+
+            <TextView
+                android:id="@+id/txtSheetProfileDetails"
+                style="@style/ReC.Typography.BodyMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="User identity and account metadata..."
+                android:textColor="@color/rec_text_primary" />
+
+            <com.recircle.app.ui.components.ReCButton
+                android:id="@+id/btnSheetProfileDone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                app:recText="Done"
+                app:recVariant="filled" />
+        </LinearLayout>
+    </com.recircle.app.ui.components.ReCCard>
+
+</FrameLayout>

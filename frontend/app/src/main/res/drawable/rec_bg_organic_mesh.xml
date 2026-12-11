@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <color android:color="@color/rec_background" />
+    </item>
+    <item
+        android:bottom="-100dp"
+        android:left="-100dp"
+        android:right="150dp"
+        android:top="-100dp">
+        <shape android:shape="oval">
+            <gradient
+                android:endColor="#00000000"
+                android:gradientRadius="300dp"
+                android:startColor="@color/rec_glow"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>

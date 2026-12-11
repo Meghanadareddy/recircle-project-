@@ -1,0 +1,65 @@
+/* Enterprise Background Design System CSS */
+
+:root {
+  --grid-color: rgba(15, 23, 42, 0.05);
+  --grid-size: 32px;
+  --grid-opacity: 0.05;
+  --mesh-opacity: 0.4;
+  --glow-color: rgba(16, 185, 129, 0.08);
+  --background-primary: #ffffff;
+  --background-secondary: #f4f4f5;
+}
+
+[data-theme='dark'] {
+  --grid-color: rgba(255, 255, 255, 0.04);
+  --grid-opacity: 0.04;
+  --mesh-opacity: 0.25;
+  --glow-color: rgba(16, 185, 129, 0.12);
+  --background-primary: #09090b;
+  --background-secondary: #18181b;
+}
+
+/* Glassmorphism Utilities */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(228, 228, 231, 0.8);
+}
+
+[data-theme='dark'] .glass-card,
+.dark .glass-card {
+  background: rgba(24, 24, 27, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(63, 63, 70, 0.4);
+}
+
+/* Subtle Noise Texture Data URI */
+.bg-noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+/* Grid Pattern Backgrounds */
+.bg-grid-pattern-light {
+  background-size: var(--grid-size) var(--grid-size);
+  background-image: linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+}
+
+.bg-grid-pattern-dark {
+  background-size: var(--grid-size) var(--grid-size);
+  background-image: linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+}
+
+/* Dot Matrix Pattern Backgrounds */
+.bg-dot-pattern-light {
+  background-size: 24px 24px;
+  background-image: radial-gradient(circle, rgba(15, 23, 42, 0.08) 1.5px, transparent 1.5px);
+}
+
+.bg-dot-pattern-dark {
+  background-size: 24px 24px;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.06) 1.5px, transparent 1.5px);
+}

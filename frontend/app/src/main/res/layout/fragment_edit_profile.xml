@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/rec_bg_emerald_glow"
+    tools:context=".ui.profile.edit.EditProfileFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- 1. ReC Toolbar -->
+        <com.recircle.app.ui.components.ReCToolbar
+            android:id="@+id/toolbarEditProfile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:recShowNavigation="true"
+            app:recSubtitle="Update your personal details and location"
+            app:recTitle="Edit Profile" />
+
+        <!-- Shimmer Loading -->
+        <com.recircle.app.ui.components.ReCShimmer
+            android:id="@+id/shimmerEditProfile"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <!-- Empty State -->
+        <com.recircle.app.ui.components.ReCEmptyState
+            android:id="@+id/emptyStateEditProfile"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            app:recEmptyBody="Failed to load profile details. Please try again."
+            app:recEmptyIcon="@drawable/ic_user"
+            app:recEmptyTitle="Unable to Load Profile" />
+
+        <!-- Pull To Refresh Content -->
+        <com.recircle.app.ui.components.ReCPullRefreshLayout
+            android:id="@+id/pullRefreshEditProfile"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/containerEditProfileContent"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- 2. Avatar Card -->
+                    <com.recircle.app.ui.components.ReCCard
+                        android:id="@+id/cardEditAvatar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        app:recCardCorner="24dp"
+                        app:recVariant="glass">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical">
+
+                            <FrameLayout
+                                android:layout_width="96dp"
+                                android:layout_height="96dp"
+                                android:background="@drawable/rec_emerald_glass_circle"
+                                android:padding="3dp">
+
+                                <ImageView
+                                    android:id="@+id/imgEditAvatar"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:scaleType="centerCrop"
+                                    android:src="@drawable/ic_user"
+                                    app:tint="@color/rec_primary" />
+                            </FrameLayout>
+
+                            <com.recircle.app.ui.components.ReCButton
+                                android:id="@+id/btnChangeAvatar"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp"
+                                app:recText="Change Photo"
+                                app:recVariant="outline" />
+                        </LinearLayout>
+                    </com.recircle.app.ui.components.ReCCard>
+
+                    <!-- 3. Personal Information Card -->
+                    <com.recircle.app.ui.components.ReCCard
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        app:recCardCorner="20dp"
+                        app:recVariant="glass">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/ReC.Typography.Caption"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="PERSONAL INFORMATION"
+                                android:textColor="@color/rec_text_tertiary" />
+
+                            <com.recircle.app.ui.components.ReCTextField
+                                android:id="@+id/inputEditName"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                app:recHint="Full Name"
+                                app:recPrefixIcon="@drawable/ic_user"
+                                app:recVariant="glass" />
+
+                            <com.recircle.app.ui.components.ReCTextField
+                                android:id="@+id/inputEditPhone"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                app:recHint="Phone Number"
+                                app:recPrefixIcon="@drawable/ic_call"
+                                app:recVariant="glass" />
+                        </LinearLayout>
+                    </com.recircle.app.ui.components.ReCCard>
+
+                    <!-- 4. Address & Location Card -->
+                    <com.recircle.app.ui.components.ReCCard
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        app:recCardCorner="20dp"
+                        app:recVariant="glass">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/ReC.Typography.Caption"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="ADDRESS &amp; LOCATION"
+                                android:textColor="@color/rec_text_tertiary" />
+
+                            <com.recircle.app.ui.components.ReCTextField
+                                android:id="@+id/inputEditAddress"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                app:recHint="Street Address"
+                                app:recPrefixIcon="@drawable/ic_location"
+                                app:recVariant="glass" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:orientation="horizontal">
+
+                                <com.recircle.app.ui.components.ReCTextField
+                                    android:id="@+id/inputEditCity"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginEnd="6dp"
+                                    android:layout_weight="1"
+                                    app:recHint="City"
+                                    app:recVariant="glass" />
+
+                                <com.recircle.app.ui.components.ReCTextField
+                                    android:id="@+id/inputEditPincode"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="6dp"
+                                    android:layout_weight="1"
+                                    app:recHint="Pincode"
+                                    app:recVariant="glass" />
+                            </LinearLayout>
+
+                            <com.recircle.app.ui.components.ReCButton
+                                android:id="@+id/btnDetectLocation"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp"
+                                app:recText="Detect GPS Location"
+                                app:recVariant="outline" />
+                        </LinearLayout>
+                    </com.recircle.app.ui.components.ReCCard>
+
+                    <!-- 5. Save Button -->
+                    <com.recircle.app.ui.components.ReCButton
+                        android:id="@+id/btnSaveProfile"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="24dp"
+                        app:recText="Save Profile Changes"
+                        app:recVariant="filled" />
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+        </com.recircle.app.ui.components.ReCPullRefreshLayout>
+    </LinearLayout>
+
+</FrameLayout>

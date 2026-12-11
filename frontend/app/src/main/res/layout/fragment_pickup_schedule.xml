@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/rec_bg_emerald_glow"
+    tools:context=".ui.schedule.PickupScheduleFragment">
+
+    <!-- Pull to Refresh -->
+    <com.recircle.app.ui.components.ReCPullRefreshLayout
+        android:id="@+id/pullRefreshPickupSchedule"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:fillViewport="true"
+            android:paddingBottom="100dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Glass Toolbar -->
+                <com.recircle.app.ui.components.ReCToolbar
+                    android:id="@+id/toolbarPickupSchedule"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:recShowNavigation="true"
+                    app:recSubtitle="Track your upcoming collection"
+                    app:recTitle="Pickup Schedule" />
+
+                <!-- Shimmer Loading -->
+                <com.recircle.app.ui.components.ReCShimmer
+                    android:id="@+id/shimmerPickupSchedule"
+                    android:layout_width="match_parent"
+                    android:layout_height="400dp"
+                    android:layout_margin="20dp"
+                    android:visibility="gone" />
+
+                <!-- Error Empty State -->
+                <com.recircle.app.ui.components.ReCEmptyState
+                    android:id="@+id/emptyStatePickupSchedule"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="20dp"
+                    android:visibility="gone"
+                    app:recActionText="Retry"
+                    app:recEmptyBody="Unable to load pickup details."
+                    app:recEmptyTitle="Pickup Not Found"
+                    app:recShowButton="true" />
+
+                <!-- Main Content Container -->
+                <LinearLayout
+                    android:id="@+id/containerScheduleContent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="20dp"
+                    android:paddingTop="12dp">
+
+                    <!-- Hero Pickup Card -->
+                    <com.recircle.app.ui.components.ReCCard
+                        android:id="@+id/cardPickupScheduleHero"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        app:recCardCorner="20dp"
+                        app:recVariant="glass">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:id="@+id/txtSchedulePickupId"
+                                        style="@style/ReC.Typography.H2"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="Pickup #1042"
+                                        android:textColor="@color/rec_text_primary" />
+
+                                    <TextView
+                                        android:id="@+id/txtScheduleDateTime"
+                                        style="@style/ReC.Typography.BodyMedium"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="4dp"
+                                        android:text="📅 Date: Aug 6, 2026 • 09:00 - 12:00"
+                                        android:textColor="@color/rec_text_secondary" />
+                                </LinearLayout>
+
+                                <com.recircle.app.ui.components.ReCBadge
+                                    android:id="@+id/badgeScheduleStatus"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    app:recText="Scheduled" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </com.recircle.app.ui.components.ReCCard>
+
+                    <!-- Waste Listing & Weight Details Card -->
+                    <com.recircle.app.ui.components.ReCCard
+                        android:id="@+id/cardScheduleWasteDetails"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        app:recCardCorner="18dp"
+                        app:recVariant="glass">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/ReC.Typography.H3"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Waste &amp; Quantity Specifications"
+                                android:textColor="@color/rec_text_primary" />
+
+                            <TextView
+                                android:id="@+id/txtScheduleWasteTitle"
+                                style="@style/ReC.Typography.BodyMedium"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="📦 Item: Recyclable Waste Material"
+                                android:textColor="@color/rec_text_primary" />
+
+                            <TextView
+                                android:id="@+id/txtScheduleWeight"
+                                style="@style/ReC.Typography.BodyMedium"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="⚖️ Quantity / Weight: 25.0 kg"
+                                android:textColor="@color/rec_primary" />
+
+                            <TextView
+                                android:id="@+id/txtScheduleCategory"
+                                style="@style/ReC.Typography.Caption"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="🏷️ Category: Recyclable Waste"
+                                android:textColor="@color/rec_text_secondary" />
+
+                            <TextView
+                                android:id="@+id/txtScheduleOfferedPrice"
+                                style="@style/ReC.Typography.Caption"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="💰 Offered Value: ₹1,250"
+                                android:textColor="@color/rec_accent" />
+                        </LinearLayout>
+                    </com.recircle.app.ui.components.ReCCard>
+
+                    <!-- Driver & Vehicle Details Card -->
+                    <com.recircle.app.ui.components.ReCCard
+                        android:id="@+id/cardScheduleDriver"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        app:recCardCorner="18dp"
+                        app:recVariant="glass">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/ReC.Typography.H3"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Logistics &amp; Driver Details"
+                                android:textColor="@color/rec_text_primary" />
+
+                            <TextView
+                                android:id="@+id/txtScheduleDriverName"
+                                style="@style/ReC.Typography.BodyMedium"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="👤 Assigned Driver: Ramesh Kumar"
+                                android:textColor="@color/rec_text_primary" />
+
+                            <TextView
+                                android:id="@+id/txtScheduleVehicleNumber"
+                                style="@style/ReC.Typography.Caption"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="🚚 Vehicle: KA-01-ME-1234 (Heavy Waste Carrier)"
+                                android:textColor="@color/rec_text_secondary" />
+
+                            <TextView
+                                android:id="@+id/txtScheduleDriverPhone"
+                                style="@style/ReC.Typography.Caption"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="📞 Driver Phone: +91 98765 43210"
+                                android:textColor="@color/rec_primary" />
+                        </LinearLayout>
+                    </com.recircle.app.ui.components.ReCCard>
+
+                    <!-- Factory & Location Card -->
+                    <com.recircle.app.ui.components.ReCCard
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        app:recCardCorner="18dp"
+                        app:recVariant="glass">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/ReC.Typography.H3"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Destination Partner &amp; Location"
+                                android:textColor="@color/rec_text_primary" />
+
+                            <TextView
+                                android:id="@+id/txtScheduleFactoryName"
+                                style="@style/ReC.Typography.BodyMedium"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="🏭 Green Tech Processing Center"
+                                android:textColor="@color/rec_text_primary" />
+
+                            <TextView
+                                android:id="@+id/txtSchedulePickupAddress"
+                                style="@style/ReC.Typography.Caption"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="📍 Pickup Address: Plot 42, Industrial Area, Bangalore"
+                                android:textColor="@color/rec_text_secondary" />
+                        </LinearLayout>
+                    </com.recircle.app.ui.components.ReCCard>
+
+                    <!-- Interactive Live Map (ReCMapView Pro) -->
+                    <TextView
+                        style="@style/ReC.Typography.H3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:text="Live Tracking &amp; Route"
+                        android:textColor="@color/rec_text_primary" />
+
+                    <com.recircle.app.ui.components.ReCMapView
+                        android:id="@+id/recMapViewSchedule"
+                        android:layout_width="match_parent"
+                        android:layout_height="240dp"
+                        android:layout_marginBottom="20dp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </com.recircle.app.ui.components.ReCPullRefreshLayout>
+
+    <!-- Sticky Bottom Action Bar -->
+    <com.recircle.app.ui.components.ReCCard
+        android:id="@+id/bottomActionBarSchedule"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_margin="16dp"
+        app:recCardCorner="20dp"
+        app:recVariant="glass">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.recircle.app.ui.components.ReCButton
+                    android:id="@+id/btnScheduleCallDriver"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    app:recIconStart="@drawable/ic_phone"
+                    app:recText="Call Driver"
+                    app:recVariant="glass" />
+
+                <com.recircle.app.ui.components.ReCButton
+                    android:id="@+id/btnScheduleNavigate"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    app:recIconStart="@drawable/ic_truck"
+                    app:recText="Live Route"
+                    app:recVariant="filled" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <com.recircle.app.ui.components.ReCButton
+                    android:id="@+id/btnScheduleLiveTracking"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    app:recIconStart="@drawable/ic_truck"
+                    app:recText="Live Tracking"
+                    app:recVariant="outline" />
+
+                <com.recircle.app.ui.components.ReCButton
+                    android:id="@+id/btnScheduleChat"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    app:recIconStart="@drawable/ic_chat"
+                    app:recText="Chat"
+                    app:recVariant="outline" />
+            </LinearLayout>
+
+            <com.recircle.app.ui.components.ReCButton
+                android:id="@+id/btnScheduleMarkCollected"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:recIconStart="@drawable/ic_check"
+                app:recText="Mark as Collected ✓"
+                app:recVariant="filled" />
+        </LinearLayout>
+    </com.recircle.app.ui.components.ReCCard>
+
+</FrameLayout>

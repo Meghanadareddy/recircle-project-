@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.recircle.app.ui.components.ReCCard xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardPickupContainer"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="16dp"
+    app:recCardCorner="20dp"
+    app:recCardGlow="true"
+    app:recClickable="true"
+    app:recPadding="0dp"
+    app:recVariant="glass">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/rec_glass_card_bg"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Top Header: ID & Status Badge -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/txtPickupIdTag"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/rec_glass_card_bg"
+                android:fontFamily="sans-serif-bold"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp"
+                android:textColor="@color/rec_primary"
+                android:textSize="11sp"
+                tools:text="#PKP-1024" />
+
+            <TextView
+                android:id="@+id/txtCategoryTag"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/rec_glass_card_bg"
+                android:fontFamily="sans-serif-medium"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp"
+                android:textColor="@color/rec_text_secondary"
+                android:textSize="11sp"
+                tools:text="Metal Waste" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <com.recircle.app.ui.components.ReCBadge
+                android:id="@+id/badgePickupStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                tools:text="Scheduled" />
+        </LinearLayout>
+
+        <!-- Title, Image Thumbnail & Weight Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/imgListingThumbnail"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/rec_glass_card_bg"
+                android:scaleType="centerCrop"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+            <TextView
+                android:id="@+id/txtPickupTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-bold"
+                android:maxLines="2"
+                android:textColor="@color/rec_text_primary"
+                android:textSize="16sp"
+                tools:text="Bulk Scrap Heavy Copper Wires" />
+
+            <TextView
+                android:id="@+id/txtPickupWeight"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="sans-serif-black"
+                android:textColor="@color/rec_primary"
+                android:textSize="16sp"
+                tools:text="350 kg" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginVertical="10dp"
+            android:background="@color/rec_outline" />
+
+        <!-- Information Grid -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Address Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:src="@drawable/ic_location"
+                    app:tint="@color/rec_primary" />
+
+                <TextView
+                    android:id="@+id/txtPickupAddress"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif-medium"
+                    android:maxLines="1"
+                    android:textColor="@color/rec_text_primary"
+                    android:textSize="13sp"
+                    tools:text="Plot 45, Phase III Industrial Area, Hyderabad" />
+            </LinearLayout>
+
+            <!-- Date & Time Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:src="@drawable/ic_clock"
+                    app:tint="@color/rec_accent" />
+
+                <TextView
+                    android:id="@+id/txtPickupScheduleTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:fontFamily="sans-serif"
+                    android:textColor="@color/rec_text_secondary"
+                    android:textSize="12sp"
+                    tools:text="Today, 10:30 AM" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Driver Block Container -->
+        <LinearLayout
+            android:id="@+id/layoutDriverBlock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/rec_glass_card_bg"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="10dp">
+
+            <com.recircle.app.ui.components.ReCAvatar
+                android:id="@+id/avatarDriver"
+                android:layout_width="38dp"
+                android:layout_height="38dp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/txtDriverName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-bold"
+                    android:textColor="@color/rec_text_primary"
+                    android:textSize="13sp"
+                    tools:text="Rajesh Kumar" />
+
+                <TextView
+                    android:id="@+id/txtDriverVehicle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif"
+                    android:textColor="@color/rec_text_tertiary"
+                    android:textSize="11sp"
+                    tools:text="KA-01-ME-1234 • Truck" />
+            </LinearLayout>
+
+            <com.recircle.app.ui.components.ReCButton
+                android:id="@+id/btnAssignDriverBlock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:recText="Assign Driver"
+                app:recVariant="filled" />
+        </LinearLayout>
+
+        <!-- Progress Step Timeline -->
+        <com.recircle.app.ui.components.ReCProgressBar
+            android:id="@+id/timelinePickupProgress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            app:recCurrentStep="1"
+            app:recSegmentGap="4dp"
+            app:recShowLabels="true"
+            app:recStepCount="5" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginVertical="10dp"
+            android:background="@color/rec_outline" />
+
+        <!-- Footer Quick Actions -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.recircle.app.ui.components.ReCButton
+                android:id="@+id/btnCardDetails"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                app:recText="Details"
+                app:recVariant="outline" />
+
+            <com.recircle.app.ui.components.ReCButton
+                android:id="@+id/btnCardStatusUpdate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1.2"
+                app:recText="Status"
+                app:recVariant="outline" />
+
+            <com.recircle.app.ui.components.ReCButton
+                android:id="@+id/btnCardCall"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                app:recIconStart="@drawable/ic_call"
+                app:recText=""
+                app:recVariant="outline" />
+
+            <com.recircle.app.ui.components.ReCButton
+                android:id="@+id/btnCardChat"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                app:recIconStart="@drawable/ic_chat"
+                app:recText=""
+                app:recVariant="outline" />
+
+            <com.recircle.app.ui.components.ReCButton
+                android:id="@+id/btnCardTrack"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                app:recIconStart="@drawable/ic_route"
+                app:recText="Track"
+                app:recVariant="outline" />
+
+            <com.recircle.app.ui.components.ReCButton
+                android:id="@+id/btnCardCollect"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1.2"
+                app:recIconStart="@drawable/ic_check"
+                app:recText="Collect"
+                app:recVariant="filled" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</com.recircle.app.ui.components.ReCCard>

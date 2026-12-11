@@ -1,0 +1,21 @@
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N"]
+ignore = [
+    "B008", # Do not perform function call `Depends` in argument defaults (standard in FastAPI)
+    "UP035", # Import deprecations (compatible with standard libraries)
+    "UP007", # Use X | Y for type annotations (standard with Python 3.10+)
+    "E501", # Line too long (acceptable for HTML/JWT strings)
+    "N818", # Exception name should have Error suffix (AppException is standard for us)
+]
+
+[tool.mypy]
+python_version = "3.13"
+warn_unused_configs = true
+ignore_missing_imports = true
+strict = false
+plugins = ["pydantic.mypy"]
+# Enforce type checks but ignore recursive/circular model issues cleanly

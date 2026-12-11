@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <!-- ReC Glass Surface Illustration Card -->
+    <com.recircle.app.ui.components.ReCCard
+        android:id="@+id/cardIllustration"
+        android:layout_width="match_parent"
+        android:layout_height="280dp"
+        app:recCardCorner="24dp"
+        app:recCardGlow="true"
+        app:recVariant="glass">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <!-- Primary Feature Illustration Icon -->
+            <ImageView
+                android:id="@+id/imgMainIcon"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:layout_gravity="center"
+                android:contentDescription="Feature Illustration"
+                android:src="@drawable/ic_recycle"
+                app:tint="@color/rec_primary" />
+
+            <!-- Floating Sub-Icon 1 -->
+            <ImageView
+                android:id="@+id/imgSubIcon1"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_gravity="top|start"
+                android:layout_margin="24dp"
+                android:contentDescription="Icon"
+                android:src="@drawable/ic_factory"
+                app:tint="@color/rec_accent" />
+
+            <!-- Floating Sub-Icon 2 -->
+            <ImageView
+                android:id="@+id/imgSubIcon2"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_gravity="bottom|end"
+                android:layout_margin="24dp"
+                android:contentDescription="Icon"
+                android:src="@drawable/ic_truck"
+                app:tint="@color/rec_primary" />
+        </FrameLayout>
+
+    </com.recircle.app.ui.components.ReCCard>
+
+    <!-- Page Title -->
+    <TextView
+        android:id="@+id/txtTitle"
+        style="@style/ReC.Typography.H1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:gravity="center"
+        android:text="Recycle Without Hassle"
+        android:textColor="@color/rec_text_primary" />
+
+    <!-- Page Description -->
+    <TextView
+        android:id="@+id/txtDescription"
+        style="@style/ReC.Typography.BodyMedium"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:text="Connect with verified recycling factories, schedule pickups, and manage recyclable waste effortlessly."
+        android:textColor="@color/rec_text_secondary" />
+
+</LinearLayout>

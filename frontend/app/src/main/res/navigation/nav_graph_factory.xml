@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph_factory"
+    app:startDestination="@id/factoryDashboardFragment">
+
+    <fragment
+        android:id="@+id/factoryDashboardFragment"
+        android:name="com.recircle.app.ui.factories.FactoryDashboardFragment"
+        android:label="FactoryDashboardFragment"
+        tools:layout="@layout/fragment_factory_dashboard" />
+
+    <fragment
+        android:id="@+id/availableWasteFragment"
+        android:name="com.recircle.app.ui.factories.AvailableWasteFragment"
+        android:label="AvailableWasteFragment"
+        tools:layout="@layout/fragment_available_waste" />
+
+    <fragment
+        android:id="@+id/pickupManagementFragment"
+        android:name="com.recircle.app.ui.factories.PickupManagementFragment"
+        android:label="PickupManagementFragment"
+        tools:layout="@layout/fragment_pickup_management" />
+
+    <fragment
+        android:id="@+id/processingFragment"
+        android:name="com.recircle.app.ui.factories.ProcessingFragment"
+        android:label="ProcessingFragment"
+        tools:layout="@layout/fragment_processing">
+        <argument
+            android:name="pickupId"
+            app:argType="integer"
+            android:defaultValue="0" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/rewardApprovalFragment"
+        android:name="com.recircle.app.ui.factories.RewardApprovalFragment"
+        android:label="RewardApprovalFragment"
+        tools:layout="@layout/fragment_reward_approval">
+        <argument
+            android:name="pickupId"
+            app:argType="integer"
+            android:defaultValue="0" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/factoryAnalyticsFragment"
+        android:name="com.recircle.app.ui.factories.FactoryAnalyticsFragment"
+        android:label="FactoryAnalyticsFragment"
+        tools:layout="@layout/fragment_factory_analytics">
+        <argument
+            android:name="factoryId"
+            app:argType="integer"
+            android:defaultValue="0" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/factoryMapFragment"
+        android:name="com.recircle.app.ui.factories.FactoryMapFragment"
+        android:label="FactoryMapFragment"
+        tools:layout="@layout/fragment_factory_map" />
+
+    <fragment
+        android:id="@+id/notificationsFragment"
+        android:name="com.recircle.app.ui.notifications.NotificationsFragment"
+        android:label="NotificationsFragment"
+        tools:layout="@layout/fragment_notifications" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.recircle.app.ui.factories.FactoryProfileFragment"
+        android:label="FactoryProfileFragment"
+        tools:layout="@layout/fragment_factory_profile" />
+
+    <fragment
+        android:id="@+id/factoryProfileFragment"
+        android:name="com.recircle.app.ui.factories.FactoryProfileFragment"
+        android:label="FactoryProfileFragment"
+        tools:layout="@layout/fragment_factory_profile" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.recircle.app.ui.settings.SettingsFragment"
+        android:label="SettingsFragment"
+        tools:layout="@layout/fragment_settings" />
+
+    <fragment
+        android:id="@+id/pickupScheduleFragment"
+        android:name="com.recircle.app.ui.schedule.PickupScheduleFragment"
+        android:label="PickupScheduleFragment"
+        tools:layout="@layout/fragment_pickup_schedule">
+        <argument
+            android:name="pickupId"
+            app:argType="integer"
+            android:defaultValue="0" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/liveTrackingFragment"
+        android:name="com.recircle.app.ui.tracking.LiveTrackingFragment"
+        android:label="LiveTrackingFragment"
+        tools:layout="@layout/fragment_live_tracking">
+        <argument
+            android:name="pickupId"
+            app:argType="integer"
+            android:defaultValue="0" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/chatFragment"
+        android:name="com.recircle.app.ui.chat.ChatFragment"
+        android:label="ChatFragment"
+        tools:layout="@layout/fragment_chat">
+        <argument
+            android:name="pickupId"
+            app:argType="integer"
+            android:defaultValue="0" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/editProfileFragment"
+        android:name="com.recircle.app.ui.profile.edit.EditProfileFragment"
+        android:label="EditProfileFragment"
+        tools:layout="@layout/fragment_edit_profile" />
+
+    <fragment
+        android:id="@+id/walletFragment"
+        android:name="com.recircle.app.ui.wallet.WalletFragment"
+        android:label="WalletFragment"
+        tools:layout="@layout/fragment_wallet" />
+
+    <fragment
+        android:id="@+id/transactionHistoryFragment"
+        android:name="com.recircle.app.ui.history.TransactionHistoryFragment"
+        android:label="TransactionHistoryFragment"
+        tools:layout="@layout/fragment_transaction_history" />
+
+    <fragment
+        android:id="@+id/myListingsFragment"
+        android:name="com.recircle.app.ui.listings.MyListingsFragment"
+        android:label="MyListingsFragment"
+        tools:layout="@layout/fragment_my_listings" />
+
+    <fragment
+        android:id="@+id/rewardsFragment"
+        android:name="com.recircle.app.ui.rewards.RewardsDashboardFragment"
+        android:label="RewardsDashboardFragment"
+        tools:layout="@layout/fragment_rewards_dashboard" />
+
+    <fragment
+        android:id="@+id/wasteDetailFragment"
+        android:name="com.recircle.app.ui.details.WasteDetailFragment"
+        android:label="WasteDetailFragment"
+        tools:layout="@layout/fragment_waste_detail">
+        <argument
+            android:name="listingId"
+            app:argType="integer"
+            android:defaultValue="0" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/uploadWizardFragment"
+        android:name="com.recircle.app.ui.upload.UploadWizardFragment"
+        android:label="UploadWizardFragment"
+        tools:layout="@layout/fragment_upload_wizard" />
+
+    <fragment
+        android:id="@+id/createListingFragment"
+        android:name="com.recircle.app.ui.upload.UploadWizardFragment"
+        android:label="UploadWizardFragment"
+        tools:layout="@layout/fragment_upload_wizard" />
+
+    <fragment
+        android:id="@+id/requestStatusFragment"
+        android:name="com.recircle.app.ui.requests.RequestStatusFragment"
+        android:label="RequestStatusFragment"
+        tools:layout="@layout/fragment_request_status" />
+
+</navigation>

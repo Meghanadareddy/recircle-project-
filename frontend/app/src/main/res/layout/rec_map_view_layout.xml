@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- MapLibre Core MapView -->
+    <org.maplibre.android.maps.MapView
+        android:id="@+id/mapLibreView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Top Speed & Accuracy Indicators -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_margin="16dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/badgeSpeedPill"
+            style="@style/ReC.Typography.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/rec_bottom_navigation_glass"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:text="32 km/h"
+            android:textColor="@color/rec_primary"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/badgeAccuracyPill"
+            style="@style/ReC.Typography.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/rec_bottom_navigation_glass"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:text="±4 m"
+            android:textColor="@color/rec_text_secondary"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/badgeCoordsPill"
+            style="@style/ReC.Typography.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/rec_bottom_navigation_glass"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:text="17.3850°, 78.4867°"
+            android:textColor="@color/rec_text_primary"
+            android:visibility="gone"
+            tools:visibility="visible" />
+    </LinearLayout>
+
+    <!-- Custom Glass Floating Controls (Right Side Centered Vertically) -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical|end"
+        android:layout_marginEnd="16dp"
+        android:orientation="vertical">
+
+        <!-- Compass -->
+        <FrameLayout
+            android:id="@+id/btnCompass"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/rec_bottom_navigation_glass"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/imgCompassNeedle"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_navigation"
+                app:tint="@color/rec_primary" />
+        </FrameLayout>
+
+        <!-- My Location Button -->
+        <FrameLayout
+            android:id="@+id/btnMyLocation"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/rec_bottom_navigation_glass"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_location"
+                app:tint="@color/rec_primary" />
+        </FrameLayout>
+
+        <!-- Zoom In Button -->
+        <FrameLayout
+            android:id="@+id/btnZoomIn"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/rec_bottom_navigation_glass"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                style="@style/ReC.Typography.H2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="+"
+                android:textColor="@color/rec_text_primary" />
+        </FrameLayout>
+
+        <!-- Zoom Out Button -->
+        <FrameLayout
+            android:id="@+id/btnZoomOut"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/rec_bottom_navigation_glass"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                style="@style/ReC.Typography.H2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="−"
+                android:textColor="@color/rec_text_primary" />
+        </FrameLayout>
+
+        <!-- Recenter Button -->
+        <FrameLayout
+            android:id="@+id/btnRecenter"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/rec_bottom_navigation_glass"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_current_location"
+                app:tint="@color/rec_primary" />
+        </FrameLayout>
+
+    </LinearLayout>
+
+    <!-- Bottom Selected Factory / Location Information Overlay Card -->
+    <com.recircle.app.ui.components.ReCCard
+        android:id="@+id/cardSelectedFactoryMap"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_margin="16dp"
+        android:visibility="gone"
+        app:recCardCorner="18dp"
+        app:recVariant="glass">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/txtMapFactoryName"
+                    style="@style/ReC.Typography.H3"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Green Tech Recycling Plant"
+                    android:textColor="@color/rec_text_primary" />
+
+                <com.recircle.app.ui.components.ReCBadge
+                    android:id="@+id/badgeMapFactoryVerified"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:recText="Verified" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtMapFactoryAddress"
+                style="@style/ReC.Typography.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Plot 42, Industrial Area, Bangalore • 2.5 km away"
+                android:textColor="@color/rec_text_secondary" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <com.recircle.app.ui.components.ReCButton
+                    android:id="@+id/btnMapCardDetails"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    app:recIconStart="@drawable/ic_eye"
+                    app:recText="Details"
+                    app:recVariant="glass" />
+
+                <com.recircle.app.ui.components.ReCButton
+                    android:id="@+id/btnMapCardNavigate"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    app:recIconStart="@drawable/ic_truck"
+                    app:recText="Navigate"
+                    app:recVariant="filled" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.recircle.app.ui.components.ReCCard>
+
+</FrameLayout>

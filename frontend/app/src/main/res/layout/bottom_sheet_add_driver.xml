@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <!-- Title Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="sans-serif-bold"
+            android:text="Add Fleet Driver"
+            android:textColor="@color/rec_text_primary"
+            android:textSize="20sp" />
+
+        <ImageView
+            android:id="@+id/btnCloseAddDriverSheet"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Close"
+            android:padding="4dp"
+            android:src="@drawable/ic_close"
+            app:tint="@color/rec_text_secondary" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginVertical="14dp"
+        android:background="@color/rec_outline" />
+
+    <!-- Driver Inputs -->
+    <com.recircle.app.ui.components.ReCTextField
+        android:id="@+id/inputDriverName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        app:recHint="Driver Full Name"
+        app:recInputType="text" />
+
+    <com.recircle.app.ui.components.ReCTextField
+        android:id="@+id/inputDriverPhone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        app:recHint="Phone Number (+91...)"
+        app:recInputType="phone" />
+
+    <com.recircle.app.ui.components.ReCTextField
+        android:id="@+id/inputVehicleNumber"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        app:recHint="Vehicle Number (e.g. TS09AB1234)"
+        app:recInputType="text" />
+
+    <com.recircle.app.ui.components.ReCTextField
+        android:id="@+id/inputVehicleType"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        app:recHint="Vehicle Type (Heavy Truck / Van / Pickup)"
+        app:recInputType="text" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginBottom="16dp"
+        android:background="@color/rec_outline" />
+
+    <!-- Footer Action -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <com.recircle.app.ui.components.ReCButton
+            android:id="@+id/btnCancelAddDriver"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            app:recText="Cancel"
+            app:recVariant="outline" />
+
+        <com.recircle.app.ui.components.ReCButton
+            android:id="@+id/btnSubmitAddDriver"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1.2"
+            app:recText="Save Driver"
+            app:recVariant="filled" />
+    </LinearLayout>
+
+</LinearLayout>

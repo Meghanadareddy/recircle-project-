@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/rec_bg_emerald_glow"
+    tools:context=".ui.factories.AvailableWasteFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Top Glass Toolbar -->
+        <com.recircle.app.ui.components.ReCToolbar
+            android:id="@+id/availableWasteToolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:recShowNavigation="true"
+            app:recSubtitle="Browse recyclable waste listings"
+            app:recTitle="Available Waste" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="12dp">
+
+            <!-- Search Bar -->
+            <com.recircle.app.ui.components.ReCSearchBar
+                android:id="@+id/inputSearchAvailableWaste"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:recPlaceholder="Search by ID, waste type, category or city..." />
+
+            <!-- Active Filters Summary Badge Strip -->
+            <LinearLayout
+                android:id="@+id/layoutActiveFilterSummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/txtActiveFilterSummary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif-medium"
+                    android:maxLines="1"
+                    android:textColor="@color/rec_primary"
+                    android:textSize="12sp"
+                    tools:text="Active Filters: Status: Available • Sort: Newest" />
+
+                <TextView
+                    android:id="@+id/btnClearFilterSummary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:fontFamily="sans-serif-bold"
+                    android:paddingHorizontal="6dp"
+                    android:paddingVertical="2dp"
+                    android:text="Clear All"
+                    android:textColor="@color/rec_accent"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- Category Filter Chips Row -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:clipToPadding="false"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/layoutAvailableCategoryChips"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+        </LinearLayout>
+
+        <!-- Pull to Refresh List Container -->
+        <com.recircle.app.ui.components.ReCPullRefreshLayout
+            android:id="@+id/pullRefreshAvailableWaste"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="12dp"
+            android:layout_weight="1">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <!-- Loading Shimmer Skeleton -->
+                <com.recircle.app.ui.components.ReCShimmer
+                    android:id="@+id/shimmerAvailableWaste"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:paddingHorizontal="20dp"
+                    android:visibility="gone" />
+
+                <!-- Paging3 RecyclerView -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvAvailableWaste"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="false"
+                    android:paddingHorizontal="20dp"
+                    android:paddingBottom="120dp" />
+
+                <!-- Empty State Display -->
+                <com.recircle.app.ui.components.ReCEmptyState
+                    android:id="@+id/emptyStateAvailableWaste"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:paddingHorizontal="32dp"
+                    android:visibility="gone"
+                    app:recEmptyBody="New recyclable waste listings will appear here when users create them."
+                    app:recEmptyIcon="@drawable/ic_empty_waste"
+                    app:recEmptyTitle="No Waste Available"
+                    app:recShowButton="false" />
+            </FrameLayout>
+        </com.recircle.app.ui.components.ReCPullRefreshLayout>
+
+    </LinearLayout>
+
+    <!-- Floating Filter Button -->
+    <com.recircle.app.ui.components.ReCFloatingButton
+        android:id="@+id/fabFilterAvailableWaste"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="24dp"
+        app:recIconStart="@drawable/ic_filter" />
+
+</FrameLayout>

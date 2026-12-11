@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">ReCircle</string>
+    <string name="app_title">ReCircle Enterprise</string>
+    <string name="app_subtitle">Clean Architecture • XML ViewBinding • Hilt • Flow</string>
+</resources>

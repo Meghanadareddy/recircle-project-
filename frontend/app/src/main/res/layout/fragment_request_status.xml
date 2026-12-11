@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/rec_bg_emerald_glow"
+    tools:context=".ui.requests.RequestStatusFragment">
+
+    <!-- Pull to Refresh -->
+    <com.recircle.app.ui.components.ReCPullRefreshLayout
+        android:id="@+id/pullRefreshRequests"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:fillViewport="true"
+            android:paddingBottom="100dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Glass Toolbar -->
+                <com.recircle.app.ui.components.ReCToolbar
+                    android:id="@+id/toolbarRequests"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:recShowNavigation="false"
+                    app:recSubtitle="Track all recycling requests"
+                    app:recTitle="My Pickup Requests" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="20dp"
+                    android:paddingTop="12dp">
+
+                    <!-- Search Input -->
+                    <com.recircle.app.ui.components.ReCTextField
+                        android:id="@+id/inputSearchRequests"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        app:recHint="Search request ID, status, partner..."
+                        app:recPrefixIcon="@drawable/ic_search"
+                        app:recVariant="glass" />
+
+                    <!-- Status Filter Chips -->
+                    <HorizontalScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:clipToPadding="false"
+                        android:scrollbars="none">
+
+                        <LinearLayout
+                            android:id="@+id/layoutStatusFilterChips"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal" />
+                    </HorizontalScrollView>
+
+                    <!-- Shimmer Loading Skeleton -->
+                    <com.recircle.app.ui.components.ReCShimmer
+                        android:id="@+id/shimmerRequests"
+                        android:layout_width="match_parent"
+                        android:layout_height="350dp"
+                        android:visibility="gone" />
+
+                    <!-- Pickup Requests List -->
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvRequests"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:clipToPadding="false"
+                        android:nestedScrollingEnabled="false" />
+
+                    <!-- Empty State -->
+                    <com.recircle.app.ui.components.ReCEmptyState
+                        android:id="@+id/emptyStateRequests"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="30dp"
+                        android:visibility="gone"
+                        app:recActionText="Create Listing"
+                        app:recEmptyBody="You haven't created any pickup requests yet."
+                        app:recEmptyIcon="@drawable/ic_empty_history"
+                        app:recEmptyTitle="No Pickup Requests"
+                        app:recShowButton="true" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </com.recircle.app.ui.components.ReCPullRefreshLayout>
+
+</FrameLayout>

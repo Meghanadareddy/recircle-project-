@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Custom Style Attributes for ReCircle Custom Component Library (RCCL) -->
+
+    <attr name="recVariant" format="enum">
+        <enum name="filled" value="0" />
+        <enum name="outline" value="1" />
+        <enum name="glass" value="2" />
+        <enum name="elevated" value="3" />
+        <enum name="gradient" value="4" />
+        <enum name="tonal" value="5" />
+        <enum name="filter" value="6" />
+        <enum name="choice" value="7" />
+        <enum name="suggestion" value="8" />
+        <enum name="category" value="9" />
+        <enum name="success" value="10" />
+        <enum name="warning" value="11" />
+        <enum name="info" value="12" />
+        <enum name="error" value="13" />
+    </attr>
+
+    <attr name="recStatus" format="enum">
+        <enum name="pending" value="0" />
+        <enum name="accepted" value="1" />
+        <enum name="scheduled" value="2" />
+        <enum name="in_transit" value="3" />
+        <enum name="completed" value="4" />
+        <enum name="rejected" value="5" />
+        <enum name="cancelled" value="6" />
+        <enum name="draft" value="7" />
+        <enum name="processing" value="8" />
+    </attr>
+
+    <attr name="recAvatarSize" format="enum">
+        <enum name="xs" value="0" />
+        <enum name="sm" value="1" />
+        <enum name="md" value="2" />
+        <enum name="lg" value="3" />
+        <enum name="xl" value="4" />
+    </attr>
+
+    <attr name="recGlass" format="boolean" />
+    <attr name="recGlow" format="boolean" />
+    <attr name="recBlur" format="boolean" />
+    <attr name="recRadius" format="dimension" />
+    <attr name="recIconStart" format="reference" />
+    <attr name="recIconEnd" format="reference" />
+    <attr name="recStartIcon" format="reference" />
+    <attr name="recEndIcon" format="reference" />
+    <attr name="recPrefixIcon" format="reference" />
+    <attr name="recSuffixIcon" format="reference" />
+    <attr name="recNavigationIcon" format="reference" />
+    <attr name="recEmptyIcon" format="reference" />
+    <attr name="recEmptyLottie" format="reference" />
+    <attr name="recAvatarImage" format="reference" />
+    <attr name="recLoading" format="boolean" />
+    <attr name="recElevation" format="dimension" />
+    <attr name="recTitle" format="string" />
+    <attr name="recSubtitle" format="string" />
+    <attr name="recEmptyTitle" format="string" />
+    <attr name="recEmptyBody" format="string" />
+    <attr name="recActionText" format="string" />
+    <attr name="recMessage" format="string" />
+    <attr name="recDividerLabel" format="string" />
+    <attr name="recAvatarName" format="string" />
+    <attr name="recPlaceholder" format="string" />
+    <attr name="recDarkStyle" format="string" />
+    <attr name="recLightStyle" format="string" />
+    <attr name="recHint" format="string" />
+    <attr name="recLabel" format="string" />
+    <attr name="recText" format="string" />
+    <attr name="recBadgeCount" format="integer" />
+    <attr name="recStepCount" format="integer" />
+    <attr name="recCurrentStep" format="integer" />
+    <attr name="recOtpLength" format="integer" />
+    <attr name="recMaxFiles" format="integer" />
+    <attr name="recGridColumns" format="integer" />
+    <attr name="recShimmerDuration" format="integer" />
+    <attr name="recDismissDuration" format="integer" />
+    <attr name="recShimmerAngle" format="float" />
+    <attr name="recBadge" format="string" />
+    <attr name="recChecked" format="boolean" />
+    <attr name="recEnabled" format="boolean" />
+    <attr name="recSelected" format="boolean" />
+    <attr name="recSelectable" format="boolean" />
+    <attr name="recCheckable" format="boolean" />
+    <attr name="recAutoFocus" format="boolean" />
+    <attr name="recAutoSubmit" format="boolean" />
+    <attr name="recMaskInput" format="boolean" />
+    <attr name="recShowCursor" format="boolean" />
+    <attr name="recTrackingEnabled" format="boolean" />
+    <attr name="recCurrentLocation" format="boolean" />
+    <attr name="recZoomControls" format="boolean" />
+    <attr name="recCompass" format="boolean" />
+    <attr name="recGestureEnabled" format="boolean" />
+    <attr name="recAllowCamera" format="boolean" />
+    <attr name="recAllowGallery" format="boolean" />
+    <attr name="recDragEnabled" format="boolean" />
+    <attr name="recShowNavigation" format="boolean" />
+    <attr name="recShowButton" format="boolean" />
+    <attr name="recShowLabels" format="boolean" />
+    <attr name="recCenteredTitle" format="boolean" />
+    <attr name="recDraggable" format="boolean" />
+    <attr name="recHalfExpanded" format="boolean" />
+    <attr name="recFullExpanded" format="boolean" />
+    <attr name="recOnline" format="boolean" />
+    <attr name="recVerified" format="boolean" />
+    <attr name="recShimmerEnabled" format="boolean" />
+    <attr name="recShimmerAutoStart" format="boolean" />
+    <attr name="recAnimated" format="boolean" />
+    <attr name="recError" format="string" />
+    <attr name="recHelperText" format="string" />
+    <attr name="recValue" format="string" />
+    <attr name="recMaxLength" format="integer" />
+    <attr name="recRequired" format="boolean" />
+    <attr name="recPasswordToggle" format="boolean" />
+    <attr name="recClearButton" format="boolean" />
+    <attr name="recCounter" format="boolean" />
+    <attr name="recAnimation" format="boolean" />
+    <attr name="recVisible" format="boolean" />
+
+    <!-- Dimensions & Colors -->
+    <attr name="recPeekHeight" format="dimension" />
+    <attr name="recDimAmount" format="float" />
+    <attr name="recIllustrationSize" format="dimension" />
+    <attr name="recSegmentGap" format="dimension" />
+    <attr name="recCardCorner" format="dimension" />
+    <attr name="recCardElevation" format="dimension" />
+    <attr name="recCardGlow" format="boolean" />
+    <attr name="recClickable" format="boolean" />
+    <attr name="recCornerRadius" format="dimension" />
+    <attr name="recStrokeWidth" format="dimension" />
+    <attr name="recStrokeColor" format="color" />
+    <attr name="recErrorColor" format="color" />
+    <attr name="recBackgroundColor" format="color" />
+    <attr name="recTextColor" format="color" />
+    <attr name="recTrackColor" format="color" />
+    <attr name="recThumbColor" format="color" />
+    <attr name="recDividerColor" format="color" />
+    <attr name="recDividerThickness" format="dimension" />
+    <attr name="recLabelPadding" format="dimension" />
+    <attr name="recShimmerBase" format="color" />
+    <attr name="recShimmerHighlight" format="color" />
+    <attr name="recPadding" format="dimension" />
+
+    <!-- Input Types -->
+    <attr name="recInputType" format="enum">
+        <enum name="text" value="0" />
+        <enum name="name" value="1" />
+        <enum name="email" value="2" />
+        <enum name="password" value="3" />
+        <enum name="phone" value="4" />
+        <enum name="search" value="5" />
+        <enum name="number" value="6" />
+        <enum name="multiline" value="7" />
+        <enum name="url" value="8" />
+    </attr>
+
+    <!-- Styleables -->
+
+    <declare-styleable name="ReCOtpInput">
+        <attr name="recOtpLength" />
+        <attr name="recAutoFocus" />
+        <attr name="recAutoSubmit" />
+        <attr name="recMaskInput" />
+        <attr name="recShowCursor" />
+        <attr name="recErrorColor" />
+        <attr name="recGlass" />
+    </declare-styleable>
+
+    <declare-styleable name="ReCMapView">
+        <attr name="recDarkStyle" />
+        <attr name="recLightStyle" />
+        <attr name="recTrackingEnabled" />
+        <attr name="recCurrentLocation" />
+        <attr name="recZoomControls" />
+        <attr name="recCompass" />
+        <attr name="recGestureEnabled" />
+        <attr name="recGlass" />
+    </declare-styleable>
+
+    <declare-styleable name="ReCImageGrid">
+        <attr name="recMaxFiles" />
+        <attr name="recGridColumns" />
+        <attr name="recCornerRadius" />
+        <attr name="recAllowCamera" />
+        <attr name="recAllowGallery" />
+        <attr name="recDragEnabled" />
+        <attr name="recGlass" />
+    </declare-styleable>
+
+    <declare-styleable name="ReCSnackbar">
+        <attr name="recVariant" />
+        <attr name="recMessage" />
+        <attr name="recActionText" />
+        <attr name="recDismissDuration" />
+        <attr name="recGlass" />
+        <attr name="recCornerRadius" />
+    </declare-styleable>
+
+    <declare-styleable name="ReCToggle">
+        <attr name="recChecked" />
+        <attr name="recEnabled" />
+        <attr name="recGlass" />
+        <attr name="recGlow" />
+        <attr name="recTrackColor" />
+        <attr name="recThumbColor" />
+    </declare-styleable>
+
+    <declare-styleable name="ReCDivider">
+        <attr name="recDividerLabel" />
+        <attr name="recDividerColor" />
+        <attr name="recDividerThickness" />
+        <attr name="recLabelPadding" />
+        <attr name="recGlass" />
+    </declare-styleable>
+
+    <declare-styleable name="ReCButton">
+        <attr name="recVariant" />
+        <attr name="recGlass" />
+        <attr name="recGlow" />
+        <attr name="recIconStart" />
+        <attr name="recIconEnd" />
+        <attr name="recLoading" />
+        <attr name="recText" />
+    </declare-styleable>
+
+    <declare-styleable name="ReCTextField">
+        <attr name="recTitle" />
+        <attr name="recLabel" />
+        <attr name="recHint" />
+        <attr name="recPlaceholder" />
+        <attr name="recPrefixIcon" />
+        <attr name="recSuffixIcon" />
+        <attr name="recIconStart" />
+        <attr name="recIconEnd" />
+        <attr name="recInputType" />
+        <attr name="recVariant" />
+        <attr name="recGlass" />
+        <attr name="recBlur" />
+        <attr name="recMaxLength" />
+        <attr name="recHelperText" />
+        <attr name="recError" />
+        <attr name="recRequired" />
+        <attr name="recPasswordToggle" />
+        <attr name="recClearButton" />
+        <attr name="recCounter" />
+        <attr name="recGlow" />
+        <attr name="recAnimation" />
+        <attr name="recLoading" />
+    </declare-styleable>
+
+    <declare-styleable name="ReCCard">
+        <attr name="recVariant" />
+        <attr name="recCardCorner" />
+        <attr name="recCardElevation" />
+        <attr name="recCardGlow" />
+        <attr name="recGlass" />
+        <attr name="recBlur" />
+        <attr name="recClickable" />
+        <attr name="recStrokeWidth" />
+        <attr name="recStrokeColor" />
+        <attr name="recPadding" />
+        <attr name="recGlow" />
+        <attr name="recAnimation" />
+    </declare-styleable>
+
+    <declare-styleable name="ReCChip">
+        <attr name="recText" />
+        <attr name="recStartIcon" />
+        <attr name="recEndIcon" />
+        <attr name="recIconStart" />
+        <attr name="recSelected" />
+        <attr name="recChecked" />
+        <attr name="recSelectable" />
+        <attr name="recCheckable" />
+        <attr name="recVariant" />
+        <attr name="recGlass" />
+        <attr name="recGlow" />
+        <attr name="recCornerRadius" />
+        <attr name="recStrokeWidth" />
+        <attr name="recAnimation" />
+        <attr name="recLoading" />
+        <attr name="recBadge" />
+    </declare-styleable>
+
+    <declare-styleable name="ReCBadge">
+        <attr name="recText" />
+        <attr name="recStatus" />
+        <attr name="recVariant" />
+        <attr name="recGlass" />
+        <attr name="recBackgroundColor" />
+        <attr name="recTextColor" />
+        <attr name="recCornerRadius" />
+        <attr name="recAnimation" />
+        <attr name="recVisible" />
+        <attr name="recStrokeWidth" />
+        <attr name="recBadgeCount" />
+    </declare-styleable>
+
+    <declare-styleable name="ReCShimmer">
+        <attr name="recShimmerEnabled" />
+        <attr name="recShimmerDuration" />
+        <attr name="recShimmerAngle" />
+        <attr name="recShimmerAutoStart" />
+        <attr name="recShimmerHighlight" />
+        <attr name="recShimmerBase" />
+        <attr name="recGlass" />
+    </declare-styleable>
+
+    <declare-styleable name="ReCAvatar">
+        <attr name="recAvatarSize" />
+        <attr name="recAvatarImage" />
+        <attr name="recAvatarName" />
+        <attr name="recOnline" />
+        <attr name="recVerified" />
+        <attr name="recGlow" />
+        <attr name="recGlass" />
+    </declare-styleable>
+
+    <declare-styleable name="ReCProgressBar">
+        <attr name="recStepCount" />
+        <attr name="recCurrentStep" />
+        <attr name="recShowLabels" />
+        <attr name="recAnimated" />
+        <attr name="recSegmentGap" />
+        <attr name="recCornerRadius" />
+        <attr name="recGlass" />
+    </declare-styleable>
+
+    <declare-styleable name="ReCBottomSheet">
+        <attr name="recPeekHeight" />
+        <attr name="recHalfExpanded" />
+        <attr name="recFullExpanded" />
+        <attr name="recDraggable" />
+        <attr name="recGlass" />
+        <attr name="recBlur" />
+        <attr name="recCornerRadius" />
+        <attr name="recDimAmount" />
+        <attr name="recElevation" />
+        <attr name="recAnimation" />
+    </declare-styleable>
+
+    <declare-styleable name="ReCToolbar">
+        <attr name="recTitle" />
+        <attr name="recSubtitle" />
+        <attr name="recNavigationIcon" />
+        <attr name="recShowNavigation" />
+        <attr name="recGlass" />
+        <attr name="recBlur" />
+        <attr name="recElevation" />
+        <attr name="recCenteredTitle" />
+        <attr name="recNotificationCount" />
+        <attr name="recShowLogo" />
+    </declare-styleable>
+
+    <declare-styleable name="ReCEmptyState">
+        <attr name="recEmptyLottie" />
+        <attr name="recEmptyIcon" />
+        <attr name="recEmptyTitle" />
+        <attr name="recEmptyBody" />
+        <attr name="recActionText" />
+        <attr name="recShowButton" />
+        <attr name="recGlass" />
+        <attr name="recIllustrationSize" />
+    </declare-styleable>
+
+    <declare-styleable name="ReCSearchBar">
+        <attr name="recPlaceholder" />
+        <attr name="recGlass" />
+    </declare-styleable>
+
+    <declare-styleable name="ReCGlassCard">
+        <attr name="recGlow" />
+        <attr name="recRadius" />
+    </declare-styleable>
+
+    <declare-styleable name="ReCStatCard">
+        <attr name="recTitle" />
+        <attr name="recValue" />
+        <attr name="recIconStart" />
+        <attr name="recGlass" />
+    </declare-styleable>
+
+    <declare-styleable name="ReCSectionHeader">
+        <attr name="recTitle" />
+        <attr name="recSubtitle" />
+    </declare-styleable>
+
+    <declare-styleable name="ReCBottomNavigation">
+        <attr name="recGlass" />
+        <attr name="recGlow" />
+        <attr name="recCornerRadius" />
+        <attr name="recElevation" />
+    </declare-styleable>
+
+</resources>
+

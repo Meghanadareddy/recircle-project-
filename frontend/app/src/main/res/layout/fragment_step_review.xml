@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:paddingHorizontal="20dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Step Header -->
+        <TextView
+            style="@style/ReC.Typography.H1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Review Listing"
+            android:textColor="@color/rec_text_primary" />
+
+        <TextView
+            style="@style/ReC.Typography.BodyMedium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="16dp"
+            android:text="Verify all fields before final submission."
+            android:textColor="@color/rec_text_secondary" />
+
+        <!-- 1. Category Card -->
+        <com.recircle.app.ui.components.ReCCard
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:recCardCorner="18dp"
+            app:recVariant="glass">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/ReC.Typography.H2"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="1. Category"
+                        android:textColor="@color/rec_text_primary" />
+
+                    <com.recircle.app.ui.components.ReCButton
+                        android:id="@+id/btnEditCategory"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        app:recIconStart="@drawable/ic_edit"
+                        app:recText="Edit"
+                        app:recVariant="outline" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/txtReviewCategory"
+                    style="@style/ReC.Typography.BodyLarge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Paper &amp; Cardboard"
+                    android:textColor="@color/rec_primary" />
+
+                <TextView
+                    android:id="@+id/txtReviewRate"
+                    style="@style/ReC.Typography.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Reward Rate: ₹12.00 / kg"
+                    android:textColor="@color/rec_text_secondary" />
+            </LinearLayout>
+        </com.recircle.app.ui.components.ReCCard>
+
+        <!-- 2. Details Card -->
+        <com.recircle.app.ui.components.ReCCard
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:recCardCorner="18dp"
+            app:recVariant="glass">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/ReC.Typography.H2"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="2. Details"
+                        android:textColor="@color/rec_text_primary" />
+
+                    <com.recircle.app.ui.components.ReCButton
+                        android:id="@+id/btnEditDetails"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        app:recIconStart="@drawable/ic_edit"
+                        app:recText="Edit"
+                        app:recVariant="outline" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/txtReviewTitle"
+                    style="@style/ReC.Typography.H3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Old Newspapers &amp; Cartons"
+                    android:textColor="@color/rec_text_primary" />
+
+                <TextView
+                    android:id="@+id/txtReviewWeight"
+                    style="@style/ReC.Typography.BodyMedium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Weight: 15.0 kg (1 Quantity)"
+                    android:textColor="@color/rec_text_secondary" />
+
+                <TextView
+                    android:id="@+id/txtReviewDesc"
+                    style="@style/ReC.Typography.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Clean bundled newspapers."
+                    android:textColor="@color/rec_text_tertiary" />
+            </LinearLayout>
+        </com.recircle.app.ui.components.ReCCard>
+
+        <!-- 3. Photos Summary Card -->
+        <com.recircle.app.ui.components.ReCCard
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:recCardCorner="18dp"
+            app:recVariant="glass">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/ReC.Typography.H2"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="3. Photos"
+                        android:textColor="@color/rec_text_primary" />
+
+                    <com.recircle.app.ui.components.ReCButton
+                        android:id="@+id/btnEditPhotos"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        app:recIconStart="@drawable/ic_edit"
+                        app:recText="Edit"
+                        app:recVariant="outline" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/txtReviewPhotosCount"
+                    style="@style/ReC.Typography.BodyMedium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="2 Photos Attached"
+                    android:textColor="@color/rec_text_secondary" />
+            </LinearLayout>
+        </com.recircle.app.ui.components.ReCCard>
+
+        <!-- 4. Location Summary Card -->
+        <com.recircle.app.ui.components.ReCCard
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:recCardCorner="18dp"
+            app:recVariant="glass">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/ReC.Typography.H2"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="4. Location"
+                        android:textColor="@color/rec_text_primary" />
+
+                    <com.recircle.app.ui.components.ReCButton
+                        android:id="@+id/btnEditLocation"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        app:recIconStart="@drawable/ic_edit"
+                        app:recText="Edit"
+                        app:recVariant="outline" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/txtReviewAddress"
+                    style="@style/ReC.Typography.BodyMedium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="123 Indiranagar, Bangalore, Karnataka - 560038"
+                    android:textColor="@color/rec_text_primary" />
+            </LinearLayout>
+        </com.recircle.app.ui.components.ReCCard>
+
+    </LinearLayout>
+</ScrollView>

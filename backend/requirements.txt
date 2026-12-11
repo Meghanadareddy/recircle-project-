@@ -1,0 +1,58 @@
+# ==========================================
+# Waste Recycling Platform - requirements.txt
+# Enterprise Runtime Dependencies (Python 3.13+)
+# ==========================================
+
+# --- Core API & ASGI Web Server ---
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+orjson>=3.10.7
+python-multipart>=0.0.9
+
+# --- Database & ORM (MySQL 8.4) ---
+SQLAlchemy[asyncio]>=2.0.32
+asyncmy>=0.2.9
+alembic>=1.13.2
+
+# --- Authentication & Hashing ---
+python-jose[cryptography]>=3.3.0
+passlib[argon2]>=1.7.4
+argon2-cffi>=23.1.0
+
+# --- Validation & Configuration ---
+pydantic>=2.8.2
+pydantic-settings>=2.4.0
+python-dotenv>=1.0.1
+email-validator>=2.0.0
+
+# --- Background Processing ---
+celery>=5.4.0
+redis>=4.6.0,<5.0.0
+
+# --- Third-party Storage Services ---
+cloudinary>=1.41.0
+Pillow>=10.4.0
+
+# --- HTTP Clients & Integrations ---
+httpx>=0.27.0
+
+# --- System Security & Rate Limiting ---
+slowapi>=0.1.9
+
+# --- Structured Logging ---
+structlog>=24.4.0
+
+# --- Monitoring & Metrics ---
+prometheus-client>=0.20.0
+opentelemetry-api>=1.27.0
+opentelemetry-sdk>=1.27.0
+opentelemetry-instrumentation-fastapi>=0.48b0
+psutil>=6.0.0
+
+# --- Resilience & Retry ---
+tenacity>=9.0.0
+
+# --- Testing & Quality Assurance ---
+pytest>=8.3.0
+pytest-asyncio>=0.24.0
+pytest-cov>=5.0.0

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="56dp"
+    android:height="56dp"
+    android:viewportWidth="56"
+    android:viewportHeight="56">
+
+    <!-- Outer Emerald Glow Border -->
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M28,2 C42.36,2 54,13.64 54,28 C54,42.36 42.36,54 28,54 C13.64,54 2,42.36 2,28 C2,13.64 13.64,2 28,2 Z" />
+
+    <!-- White Circular Inner Body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M28,6 C40.15,6 50,15.85 50,28 C50,40.15 40.15,50 28,50 C15.85,50 6,40.15 6,28 C6,15.85 15.85,6 28,6 Z" />
+
+    <!-- Emerald Factory Silhouette Icon -->
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M16,40 L40,40 L40,24 L32,24 L32,30 L26,30 L26,26 L20,26 L20,32 L16,32 Z M20,18 L24,18 L24,24 L20,24 Z M28,16 L32,16 L32,22 L28,22 Z M36,14 L40,14 L40,22 L36,22 Z" />
+</vector>

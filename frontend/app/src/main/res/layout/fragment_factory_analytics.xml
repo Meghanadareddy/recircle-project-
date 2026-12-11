@@ -1,0 +1,528 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/rec_bg_emerald_glow"
+    tools:context=".ui.factories.FactoryAnalyticsFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Glass Toolbar -->
+        <com.recircle.app.ui.components.ReCToolbar
+            android:id="@+id/analyticsToolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:recShowNavigation="true"
+            app:recSubtitle="Operational Performance Dashboard"
+            app:recTitle="Factory Analytics" />
+
+        <com.recircle.app.ui.components.ReCPullRefreshLayout
+            android:id="@+id/pullRefreshAnalytics"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <!-- Loading Skeleton Shimmer -->
+                <com.recircle.app.ui.components.ReCShimmer
+                    android:id="@+id/shimmerAnalytics"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone" />
+
+                <!-- Empty State -->
+                <com.recircle.app.ui.components.ReCEmptyState
+                    android:id="@+id/emptyStateAnalytics"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:paddingHorizontal="32dp"
+                    android:visibility="gone"
+                    app:recEmptyBody="Analytics will appear once your factory begins processing recycling operations."
+                    app:recEmptyIcon="@drawable/ic_chart"
+                    app:recEmptyTitle="No Analytics Available"
+                    app:recShowButton="false" />
+
+                <!-- Scrollable Analytics Content -->
+                <androidx.core.widget.NestedScrollView
+                    android:id="@+id/scrollAnalyticsContent"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="false">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="20dp"
+                        android:paddingTop="12dp"
+                        android:paddingBottom="140dp">
+
+                        <!-- 1. Hero Analytics Header Card -->
+                        <com.recircle.app.ui.components.ReCCard
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:recCardCorner="24dp"
+                            app:recPadding="18dp"
+                            app:recVariant="glass">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:id="@+id/txtAnalyticsFactoryName"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:fontFamily="sans-serif-black"
+                                        android:textColor="@color/rec_text_primary"
+                                        android:textSize="20sp"
+                                        tools:text="Apex Eco Processing" />
+
+                                    <com.recircle.app.ui.components.ReCBadge
+                                        android:id="@+id/badgePerfScore"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        tools:text="Score 94%" />
+                                </LinearLayout>
+
+                                <TextView
+                                    android:id="@+id/txtLastUpdatedTag"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:fontFamily="sans-serif"
+                                    android:textColor="@color/rec_text_tertiary"
+                                    android:textSize="12sp"
+                                    tools:text="Live Telemetry • Updated Just Now" />
+                            </LinearLayout>
+                        </com.recircle.app.ui.components.ReCCard>
+
+                        <!-- 2. Date Range Filter Chips -->
+                        <HorizontalScrollView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:clipToPadding="false"
+                            android:scrollbars="none">
+
+                            <LinearLayout
+                                android:id="@+id/layoutDateRangeChips"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal" />
+                        </HorizontalScrollView>
+
+                        <!-- 3. KPI Summary Grid Card -->
+                        <com.recircle.app.ui.components.ReCCard
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            app:recCardCorner="20dp"
+                            app:recPadding="16dp"
+                            app:recVariant="glass">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif-bold"
+                                    android:text="Operational Key Metrics"
+                                    android:textColor="@color/rec_text_primary"
+                                    android:textSize="15sp" />
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:orientation="horizontal">
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:gravity="center"
+                                        android:orientation="vertical">
+
+                                        <TextView
+                                            android:id="@+id/txtKpiTotalPickups"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif-black"
+                                            android:textColor="@color/rec_primary"
+                                            android:textSize="20sp"
+                                            tools:text="25" />
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif"
+                                            android:text="Total Pickups"
+                                            android:textColor="@color/rec_text_tertiary"
+                                            android:textSize="11sp" />
+                                    </LinearLayout>
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:gravity="center"
+                                        android:orientation="vertical">
+
+                                        <TextView
+                                            android:id="@+id/txtKpiActivePickups"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif-black"
+                                            android:textColor="@color/rec_accent"
+                                            android:textSize="20sp"
+                                            tools:text="8" />
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif"
+                                            android:text="Active Jobs"
+                                            android:textColor="@color/rec_text_tertiary"
+                                            android:textSize="11sp" />
+                                    </LinearLayout>
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:gravity="center"
+                                        android:orientation="vertical">
+
+                                        <TextView
+                                            android:id="@+id/txtKpiCompletedPickups"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif-black"
+                                            android:textColor="@color/rec_success"
+                                            android:textSize="20sp"
+                                            tools:text="15" />
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif"
+                                            android:text="Completed"
+                                            android:textColor="@color/rec_text_tertiary"
+                                            android:textSize="11sp" />
+                                    </LinearLayout>
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:gravity="center"
+                                        android:orientation="vertical">
+
+                                        <TextView
+                                            android:id="@+id/txtKpiTotalWaste"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif-black"
+                                            android:textColor="@color/rec_primary"
+                                            android:textSize="18sp"
+                                            tools:text="1.45 Ton" />
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif"
+                                            android:text="Total Volume"
+                                            android:textColor="@color/rec_text_tertiary"
+                                            android:textSize="11sp" />
+                                    </LinearLayout>
+                                </LinearLayout>
+                            </LinearLayout>
+                        </com.recircle.app.ui.components.ReCCard>
+
+                        <!-- 4. Waste Category Distribution Doughnut Chart -->
+                        <com.recircle.app.ui.components.ReCCard
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            app:recCardCorner="20dp"
+                            app:recPadding="16dp"
+                            app:recVariant="glass">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif-bold"
+                                    android:text="Waste Category Breakdown"
+                                    android:textColor="@color/rec_text_primary"
+                                    android:textSize="15sp" />
+
+                                <com.recircle.app.ui.components.ReCPieChart
+                                    android:id="@+id/chartWasteCategoryDistribution"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="220dp"
+                                    android:layout_marginTop="12dp" />
+                            </LinearLayout>
+                        </com.recircle.app.ui.components.ReCCard>
+
+                        <!-- 5. Daily Revenue & Payouts Bar Chart -->
+                        <com.recircle.app.ui.components.ReCCard
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            app:recCardCorner="20dp"
+                            app:recPadding="16dp"
+                            app:recVariant="glass">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif-bold"
+                                    android:text="Daily Revenue &amp; Financial Trend"
+                                    android:textColor="@color/rec_text_primary"
+                                    android:textSize="15sp" />
+
+                                <com.recircle.app.ui.components.ReCBarChart
+                                    android:id="@+id/chartDailyRevenueTrend"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="200dp"
+                                    android:layout_marginTop="12dp" />
+                            </LinearLayout>
+                        </com.recircle.app.ui.components.ReCCard>
+
+                        <!-- 6. Revenue & Reward Summary Card -->
+                        <com.recircle.app.ui.components.ReCCard
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            app:recCardCorner="20dp"
+                            app:recPadding="16dp"
+                            app:recVariant="glass">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif-bold"
+                                    android:text="Financial &amp; Customer Ratings"
+                                    android:textColor="@color/rec_text_primary"
+                                    android:textSize="15sp" />
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:orientation="horizontal">
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif"
+                                            android:text="Gross Revenue"
+                                            android:textColor="@color/rec_text_tertiary"
+                                            android:textSize="11sp" />
+
+                                        <TextView
+                                            android:id="@+id/txtGrossRevenue"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif-black"
+                                            android:textColor="@color/rec_success"
+                                            android:textSize="18sp"
+                                            tools:text="₹45,800.00" />
+                                    </LinearLayout>
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif"
+                                            android:text="Approved Rewards"
+                                            android:textColor="@color/rec_text_tertiary"
+                                            android:textSize="11sp" />
+
+                                        <TextView
+                                            android:id="@+id/txtApprovedRewardsCount"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif-bold"
+                                            android:textColor="@color/rec_primary"
+                                            android:textSize="16sp"
+                                            tools:text="12 Approvals" />
+                                    </LinearLayout>
+                                </LinearLayout>
+
+                                <View
+                                    android:layout_width="match_parent"
+                                    android:layout_height="1dp"
+                                    android:layout_marginVertical="10dp"
+                                    android:background="@color/rec_outline" />
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <ImageView
+                                        android:layout_width="16dp"
+                                        android:layout_height="16dp"
+                                        android:src="@drawable/ic_star"
+                                        app:tint="@color/rec_accent" />
+
+                                    <TextView
+                                        android:id="@+id/txtCustomerRating"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="6dp"
+                                        android:fontFamily="sans-serif-bold"
+                                        android:textColor="@color/rec_text_primary"
+                                        android:textSize="14sp"
+                                        tools:text="4.9 / 5.0" />
+
+                                    <TextView
+                                        android:id="@+id/txtTotalReviews"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="6dp"
+                                        android:fontFamily="sans-serif"
+                                        android:textColor="@color/rec_text_secondary"
+                                        android:textSize="12sp"
+                                        tools:text="(38 Customer Reviews)" />
+                                </LinearLayout>
+                            </LinearLayout>
+                        </com.recircle.app.ui.components.ReCCard>
+
+                        <!-- 7. Sustainability Impact Card -->
+                        <com.recircle.app.ui.components.ReCCard
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            app:recCardCorner="20dp"
+                            app:recPadding="16dp"
+                            app:recVariant="glass">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif-bold"
+                                    android:text="Sustainability Impact"
+                                    android:textColor="@color/rec_text_primary"
+                                    android:textSize="15sp" />
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:orientation="horizontal">
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif"
+                                            android:text="CO₂ Offset Saved"
+                                            android:textColor="@color/rec_text_tertiary"
+                                            android:textSize="11sp" />
+
+                                        <TextView
+                                            android:id="@+id/txtCo2Saved"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif-black"
+                                            android:textColor="@color/rec_primary"
+                                            android:textSize="18sp"
+                                            tools:text="3,553.7 kg" />
+                                    </LinearLayout>
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif"
+                                            android:text="Sustainability Index"
+                                            android:textColor="@color/rec_text_tertiary"
+                                            android:textSize="11sp" />
+
+                                        <TextView
+                                            android:id="@+id/txtSustainabilityIndex"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="sans-serif-bold"
+                                            android:textColor="@color/rec_success"
+                                            android:textSize="16sp"
+                                            tools:text="88.5%" />
+                                    </LinearLayout>
+                                </LinearLayout>
+                            </LinearLayout>
+                        </com.recircle.app.ui.components.ReCCard>
+
+                    </LinearLayout>
+                </androidx.core.widget.NestedScrollView>
+
+            </FrameLayout>
+        </com.recircle.app.ui.components.ReCPullRefreshLayout>
+
+    </LinearLayout>
+
+</FrameLayout>
